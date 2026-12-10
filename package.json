@@ -1,7 +1,7 @@
 {
   "name": "emmas-decor-mw",
   "private": true,
-  "version": "1.15.0",
+  "version": "1.17.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -10,22 +10,23 @@
     "server": "node server/index.js",
     "migrate:json-to-postgres": "node server/migrate-json-to-postgres.js",
     "start": "node server/index.js",
-    "migrate:postgres-to-supabase": "node server/migrate-postgres-to-supabase.js"
+    "migrate:postgres-to-supabase": "node server/migrate-postgres-to-supabase.js",
+    "prebuild": "node scripts/prebuild-check.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "4.3.4",
     "vite": "5.4.14",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "lucide-react": "^0.468.0",
-    "express": "^4.21.2",
-    "cors": "^2.8.5",
-    "pg": "^8.13.1"
+    "lucide-react": "0.468.0",
+    "express": "4.21.2",
+    "cors": "2.8.5",
+    "pg": "8.13.1"
   },
   "devDependencies": {},
   "engines": {
-    "node": ">=20 <23",
-    "npm": ">=10 <11"
+    "node": "22.x",
+    "npm": "10.x"
   },
   "packageManager": "npm@10.9.2"
 }
