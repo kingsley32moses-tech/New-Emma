@@ -1,0 +1,140 @@
+/* V25 — Celebration-led colour system.
+   Warmth and emotional invitation on the public site; calm, accessible workspaces. */
+:root {
+  --celebration-cream: #FBF6EF;
+  --celebration-paper: #FFFCF8;
+  --celebration-blush: #F3E2DD;
+  --celebration-rose: #B86F68;
+  --celebration-rose-deep: #96534F;
+  --celebration-peach: #F2D8C8;
+  --celebration-terracotta: #B96F54;
+  --celebration-champagne: #C5A477;
+  --celebration-sage: #DCE5D8;
+  --celebration-sage-deep: #627A67;
+  --celebration-ink: #352D2A;
+  --celebration-muted: #766D67;
+  --celebration-line: #E9DCD2;
+  --celebration-brand: #435B49;
+}
+body { background: var(--celebration-cream); color: var(--celebration-ink); }
+::selection { background: var(--celebration-blush); color: var(--celebration-ink); }
+
+/* Public-facing pages: warm, celebratory, welcoming rather than corporate. */
+.site-header { background: rgba(255,252,248,.97); border-bottom-color: var(--celebration-line); }
+.brand, .site-header nav a:hover { color: var(--celebration-brand); }
+.brand-mark { background: var(--celebration-blush); border-color: #E5C8BD; color: var(--celebration-rose-deep); box-shadow: none; }
+.site-header nav a { color: #675D57; }
+.site-header nav a:hover { color: var(--celebration-rose-deep); }
+.btn.dark, .site-header .btn.dark, .hero .btn.dark, .contact-section .btn.dark {
+  background: var(--celebration-terracotta) !important;
+  border-color: var(--celebration-terracotta) !important;
+  color: #fff !important;
+}
+.btn.dark:hover, .site-header .btn.dark:hover { background: var(--celebration-rose-deep) !important; border-color: var(--celebration-rose-deep) !important; }
+.btn.cream { background: #FFF4E9 !important; border-color: #FFF4E9 !important; color: #593F37 !important; }
+.btn.outline { border-color: #CDAFA1 !important; color: var(--celebration-rose-deep) !important; }
+
+/* Keep the hero photographic, but let its message and action feel inviting. */
+.hero:after { background: linear-gradient(90deg, rgba(43,31,28,.48) 0%, rgba(43,31,28,.20) 62%, rgba(43,31,28,.05) 100%); }
+.hero-content .eyebrow { color: #F7E7D8; }
+.hero-content .eyebrow span { background: var(--celebration-peach); }
+.hero-content h1 i { color: #F4D7C7; }
+.hero-buttons .btn { box-shadow: 0 8px 22px rgba(38,26,22,.16) !important; }
+.under-link { border-bottom-color: rgba(255,244,233,.72); }
+.hero-note { color: rgba(255,246,238,.88); }
+.celebration-ribbon { background: #F4E5DC; border-bottom-color: #EBD5C9; color: #695149; }
+.celebration-ribbon svg, .celebration-ribbon i { color: var(--celebration-terracotta); }
+.intro-section, .contact-section { background: var(--celebration-paper); }
+.intro-grid h2, .section-top h2, .services-section h2, .portfolio-heading h2,
+.faq-layout h2, .promise-section h2, .contact-section h2 { color: var(--celebration-ink); }
+.intro-grid h2 i, .section-top h2 i, .services-section h2 i, .portfolio-heading h2 i,
+.faq-layout h2 i, .promise-section h2 i, .contact-section h2 i { color: var(--celebration-rose); }
+.intro-grid .lead { color: #554740; }
+.intro-grid p, .section-top>p, .portfolio-heading>p, .promise-section>p,
+.contact-section p { color: var(--celebration-muted); }
+.experience-section { background: #F4EAE3; }
+.experience-card:after { background: linear-gradient(180deg, transparent 28%, rgba(43,31,28,.76) 100%); }
+.experience-card span { color: #F2D0B8; }
+.services-section { background: #FFFCF8; }
+.services-grid article { border-color: var(--celebration-line); }
+.services-grid article>span { color: var(--celebration-terracotta); }
+.services-grid article>svg { color: var(--celebration-rose); }
+.services-grid h3 { color: #493A35; }
+.services-grid p { color: #756A63; }
+.portfolio-section { background: #F3E8DF; }
+.portfolio-grid figcaption small { color: var(--celebration-rose-deep); }
+.portfolio-grid figcaption b { color: #493A35; }
+.process-section { background: #536B58; }
+.process-section h2, .process-section h2 i { color: #FFFAF4; }
+.process-grid article { border-top-color: rgba(255,255,255,.28); }
+.process-grid article>b { color: #F2D4BD; }
+.process-grid h3 { color: #FFFAF4; }
+.process-grid p { color: #E8EDE5; }
+.promise-section { background: linear-gradient(115deg, #F1E1DA 0%, #F8EEE4 56%, #E9EEE4 100%); }
+.promise-section h2 i { color: var(--celebration-rose-deep); }
+.faq-section { background: #F8F1E9; }
+.faq-list details, .faq-list article { border-bottom-color: #E5D8CD; }
+.contact-section { background: #FFFCF8; }
+.site-footer { background: #3E5545; color: #F5EEE7; }
+.footer-links a, .footer-links button { color: #F0E6DC; }
+.footer-links a:hover, .footer-links button:hover { color: #F2D0B8; }
+.mobile-drawer { background: #FFFCF8; }
+.mobile-drawer a, .mobile-drawer>button { color: #4C5D4D; border-bottom-color: var(--celebration-line); }
+
+/* Auth: reassurance and warmth without reducing form contrast. */
+.auth-screen { background: #F6EAE3; }
+.auth-panel { background: #FFFCF8; }
+.auth-form-wrap h2 { color: #453A35; }
+.auth-form label { color: #5D514B; }
+.auth-form input, .form-grid input, .form-grid textarea, .form-grid select,
+.settings-panel input, .inventory-fields input, .quote-builder input,
+.quote-builder select, .quote-builder textarea { background: #FFFEFC; border-color: #E4D8CF; }
+.auth-form input:focus, .form-grid input:focus, .form-grid textarea:focus,
+.form-grid select:focus, .settings-panel input:focus, .inventory-fields input:focus,
+.quote-builder input:focus, .quote-builder select:focus, .quote-builder textarea:focus {
+  border-color: #B77B70; box-shadow: 0 0 0 4px rgba(184,111,104,.13);
+}
+.auth-submit { background: var(--celebration-terracotta) !important; }
+.auth-reassurance { background: #EDF1E9; border-color: #DCE6D8; color: #50634F; }
+.auth-error { background: #FBEEEA; border-color: #EBD1C9; color: #914E48; }
+.auth-switch button { color: var(--celebration-rose-deep); }
+
+/* Dashboards: quiet warm canvas, sage navigation and restrained rose actions. */
+.app-shell, .workspace { background: #F7F3ED; }
+.sidebar { background: linear-gradient(180deg, #435B49 0%, #3C5142 100%); }
+.sidebar .brand { color: #FFFCF8; }
+.sidebar .brand-mark { background: #F4E4DA; border-color: #E8CFC0; color: #80534A; }
+.workspace-header { background: rgba(255,252,248,.96); border-bottom-color: #E9DED5; }
+.page-heading h1 { color: #3F5143; }
+.page-heading h1 i { color: var(--celebration-rose); }
+.page-heading p, .today-label, .breadcrumb { color: #81766E; }
+.welcome-banner { background: linear-gradient(110deg, #536B58, #657C68); }
+.welcome-banner h2 i { color: #F4D5C0; }
+.stat-card, .panel { background: #FFFCF8; border-color: #E9DED5; }
+.stat-icon { background: #F4E5DE; color: #965A54; }
+.stat-card>b, .panel-heading h3, .panel h3 { color: #435746; }
+.stat-card>span, .stat-card small { color: #81766E; }
+.side-nav button.active { background: rgba(255,255,255,.15); box-shadow: inset 0 0 0 1px rgba(244,213,192,.28); }
+.side-nav button.active:before { background: #E7BBA8; }
+.avatar { background: #F0DED2; color: #744D43; }
+.icon-btn { background: #FFFCF8; border-color: #E8DDD4; color: #536B58; }
+.event-row:hover, .event-record:hover { background: #FBF3ED; }
+
+/* Event category cues: soft accents, not a forced one-colour-fits-all celebration. */
+.experience-card:nth-child(1) { --event-accent: #C17C78; }
+.experience-card:nth-child(2) { --event-accent: #D39A68; }
+.experience-card:nth-child(3) { --event-accent: #7E987E; }
+.experience-card:nth-child(4) { --event-accent: #A78AAE; }
+.experience-card span { color: var(--event-accent, #F2D0B8); }
+
+@media (max-width: 760px) {
+  .site-header { background: rgba(255,252,248,.98); }
+  .hero { background-position: 58% center; }
+  .hero:after { background: linear-gradient(90deg, rgba(43,31,28,.56), rgba(43,31,28,.25)); }
+  .celebration-ribbon { background: #F4E5DC; }
+  .page-content { background: #F7F3ED; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

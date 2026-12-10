@@ -7,6 +7,8 @@ import './color-refresh-v18.css';
 import './typography-v19.css';
 import './surfaces-buttons-v20.css';
 import './luxury-editorial-v24.css';
+import './celebration-color-v25.css';
+import './celebration-polish-v26.css';
 
 const photo = {
  hero:'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=88',

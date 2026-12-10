@@ -1,0 +1,103 @@
+/* V26 — accessible celebration palette polish.
+   The public site feels warm and expressive; workspaces remain calm and practical. */
+:root {
+  --celebration-cream: #FBF6EF;
+  --celebration-paper: #FFFCF8;
+  --celebration-blush: #F3E2DD;
+  --celebration-rose: #B86F68;
+  --celebration-rose-deep: #96534F;
+  --celebration-peach: #F2D8C8;
+  --celebration-terracotta: #9D533F;
+  --celebration-champagne: #C5A477;
+  --celebration-sage: #DCE5D8;
+  --celebration-sage-deep: #435B49;
+  --celebration-ink: #352D2A;
+  --celebration-muted: #6F625B;
+  --celebration-line: #E6D8CE;
+}
+
+/* Stronger text contrast on all primary actions, including mobile and auth. */
+.btn.dark,
+.site-header .btn.dark,
+.hero .btn.dark,
+.contact-section .btn.dark,
+.auth-submit,
+.product-info button,
+.add-product {
+  background: var(--celebration-terracotta) !important;
+  border-color: var(--celebration-terracotta) !important;
+  color: #FFFFFF !important;
+}
+.btn.dark:hover,
+.site-header .btn.dark:hover,
+.hero .btn.dark:hover,
+.contact-section .btn.dark:hover,
+.auth-submit:hover,
+.product-info button:hover,
+.add-product:hover {
+  background: #874632 !important;
+  border-color: #874632 !important;
+  color: #FFFFFF !important;
+}
+.btn.cream {
+  background: #FFF4E9 !important;
+  border-color: #FFF4E9 !important;
+  color: #49352E !important;
+}
+.btn.outline {
+  background: rgba(255,252,248,.72) !important;
+  border-color: #A96B5C !important;
+  color: #81483F !important;
+}
+.btn.outline:hover {
+  background: #F3E2DD !important;
+  border-color: #96534F !important;
+  color: #713E39 !important;
+}
+
+/* Warm editorial surfaces with a restrained celebration accent. */
+body { background: var(--celebration-cream); color: var(--celebration-ink); }
+.site-header { background: rgba(255,252,248,.98); border-bottom-color: var(--celebration-line); }
+.intro-section, .services-section, .contact-section { background: var(--celebration-paper); }
+.experience-section, .portfolio-section, .faq-section { background: #F4EAE3; }
+.promise-section { background: linear-gradient(115deg, #F1E1DA 0%, #F8EEE4 56%, #E9EEE4 100%); }
+.process-section { background: #435B49; }
+.site-footer { background: #354B3C; }
+
+/* Customer and admin surfaces: consistent, quiet, readable. */
+.app-shell, .workspace, .page-content { background: #F7F3ED; }
+.sidebar { background: linear-gradient(180deg, #435B49 0%, #354B3C 100%); }
+.workspace-header, .stat-card, .panel, .mini-calendar, .calendar-full {
+  background: #FFFCF8;
+  border-color: #E6D8CE;
+}
+.page-heading h1, .stat-card>b, .panel-heading h3, .panel h3 { color: #354B3C; }
+.page-heading p, .today-label, .breadcrumb, .stat-card>span, .stat-card small { color: #6F625B; }
+.stat-icon, .avatar { background: #F3E2DD; color: #81483F; }
+.side-nav button.active { background: rgba(255,255,255,.16); }
+.side-nav button.active:before { background: #E7BBA8; }
+.event-row:hover, .event-record:hover { background: #FBF3ED; }
+
+/* Focus and form states are visible without relying on colour alone. */
+button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid #96534F;
+  outline-offset: 3px;
+}
+.auth-form input:focus, .form-grid input:focus, .form-grid textarea:focus,
+.form-grid select:focus, .settings-panel input:focus,
+.inventory-fields input:focus, .quote-builder input:focus,
+.quote-builder select:focus, .quote-builder textarea:focus {
+  border-color: #96534F;
+  box-shadow: 0 0 0 3px rgba(150,83,79,.16);
+}
+::selection { background: #F3E2DD; color: #352D2A; }
+
+@media (max-width: 760px) {
+  .site-header { background: rgba(255,252,248,.99); }
+  .mobile-drawer { background: #FFFCF8; }
+  .page-content { background: #F7F3ED; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
