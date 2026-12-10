@@ -1,0 +1,129 @@
+/* V18 — brighter, warmer, more expressive colour system. Keeps the established botanical identity. */
+:root{
+  --forest-950:#173a32;
+  --forest-900:#1e4b40;
+  --forest-800:#286454;
+  --forest-700:#347866;
+  --sage-600:#6f9680;
+  --sage-200:#d9e9dc;
+  --sage-100:#edf5ed;
+  --ivory-50:#fffefa;
+  --ivory-100:#fffaf2;
+  --ivory-200:#f5eee2;
+  --ink-950:#202b28;
+  --ink-800:#3d5049;
+  --ink-600:#697b72;
+  --ink-400:#929f96;
+  --line:#e9e2d7;
+  --line-strong:#d9cbbb;
+  --champagne:#c89b55;
+  --terracotta:#c8755c;
+  --surface:#fff;
+  --canvas:#f7f4ed;
+  --shadow-soft:0 9px 28px rgba(35,64,52,.07);
+  --shadow-card:0 16px 38px rgba(35,64,52,.11);
+}
+body{background:#fffaf2;color:#202b28}
+::selection{background:#d8eadc;color:#173a32}
+:focus-visible{outline-color:rgba(200,155,85,.72)!important}
+
+/* Give the brand a more recognisable, lively green-and-gold signature. */
+.brand{color:#173a32}
+.brand-mark{background:linear-gradient(145deg,#fffef9 0%,#f6e8cf 100%);border-color:#d7b878;color:#286454;box-shadow:0 5px 16px rgba(65,79,54,.1)}
+.brand small{color:#71877b}
+.btn.dark,.auth-submit{background:#1e4b40!important;border-color:#1e4b40!important;color:#fff!important}
+.btn.dark:hover,.auth-submit:hover{background:#286454!important;border-color:#286454!important}
+.btn.cream{background:#e8c98f;border-color:#e8c98f;color:#263b32}
+.btn.cream:hover{background:#f0d9ad;border-color:#f0d9ad}
+.btn.outline{border-color:#c8d8cb;color:#1e4b40}
+.btn.outline:hover{background:#edf5ed;border-color:#8eaf98}
+.eyebrow{color:#bd6f56}
+.inline-link,.text-btn:hover,.subtle-btn:hover{color:#b9654e}
+
+/* More dimensional public pages: porcelain, botanical green and warm peach. */
+.site-header{background:rgba(255,254,250,.97);border-bottom-color:#eadfce}
+.site-header nav{color:#52685e}
+.site-header nav a:after{background:#c8755c}
+.hero:before{background:linear-gradient(90deg,rgba(19,52,43,.82) 0%,rgba(27,69,57,.53) 46%,rgba(27,69,57,.12) 100%),linear-gradient(0deg,rgba(19,52,43,.24),transparent 58%)}
+.hero .eyebrow{color:#f3d8a8}
+.hero h1 i,.quote-copy h2 i{color:#f0c98a}
+.hero-stamp{border-color:#f3d7a68c;background:rgba(25,66,54,.3)}
+.celebration-ribbon{background:#f7ead9;border-bottom-color:#ead7bc}
+.celebration-ribbon span{color:#455c50}
+.intro-section,.contact-section,.process-section{background:#fffefa}
+.experience-section{background:#f1f5ed}
+.experience-card{box-shadow:0 12px 30px rgba(28,61,48,.12)}
+.quote-section{background:linear-gradient(120deg,#1e4b40,#286454)}
+.quote-copy p{color:#e1eee5}
+.services-section{background:#fff6ed}
+.services-grid article{background:#fffefa;border-color:#f0e2d2;box-shadow:0 8px 24px rgba(104,76,49,.055)}
+.services-grid article>span{color:#bd6f56}
+.portfolio-section{background:#f5eee3}
+.process-grid article{background:#f4f8f1;border-color:#e1eade}
+.process-grid article>span{background:#f8e5d8;color:#b9654e}
+.promise-section{background:linear-gradient(115deg,#e7f0e5,#f7eee2)}
+.promise-section h2 i,.intro-grid h2 i,.section-top h2 i,.contact-section h2 i{color:#bd6f56}
+.faq-section{background:#fbf3e8}
+.site-footer{background:#173a32;color:#e5eee7}
+.footer-links a:hover,.footer-links button:hover{color:#f0c98a}
+
+/* Workspace now feels welcoming and colourful without sacrificing legibility. */
+.app-shell,.workspace{background:#f7f4ed}
+.workspace-header{background:rgba(255,254,250,.98);border-bottom-color:#e9dfd1;box-shadow:0 3px 14px rgba(45,65,52,.045)}
+.sidebar{background:linear-gradient(165deg,#173a32 0%,#1e4b40 58%,#245747 100%);box-shadow:8px 0 28px rgba(23,58,50,.14)}
+.side-brand{border-bottom-color:rgba(255,255,255,.16)}
+.side-nav button{color:#d6e5dc}
+.side-nav button:hover{background:rgba(255,255,255,.09);color:#fff}
+.side-nav button.active{background:linear-gradient(100deg,rgba(255,255,255,.18),rgba(226,195,139,.16));color:#fff;box-shadow:inset 0 0 0 1px rgba(241,218,174,.2)}
+.side-nav button.active:before{background:#e9c37f}
+.help-card{background:linear-gradient(145deg,#2d6554,#285143);border:1px solid rgba(239,218,176,.24);box-shadow:0 10px 24px rgba(9,34,26,.12)}
+.help-card b{color:#fff7e9}
+.help-card p{color:#dce9df}
+.help-card button{color:#f0cf92}
+.page-content{background:transparent}
+.page-heading h1,.catalog-toolbar h2{color:#173a32}
+.page-heading p,.catalog-toolbar p{color:#6a7b71}
+.welcome-banner{background:linear-gradient(115deg,#e5f0e6 0%,#f8eadb 100%);border:1px solid #e5dfcf}
+.stat-card,.panel,.selection-panel{background:#fffefa;border-color:#e9e1d5;box-shadow:var(--shadow-soft)}
+.stat-card .stat-icon{background:#e7f1e7;color:#286454}
+.stat-card:nth-child(2) .stat-icon{background:#fae9df;color:#bd6f56}
+.stat-card:nth-child(3) .stat-icon{background:#f8efd9;color:#a77a36}
+.stat-card:nth-child(4) .stat-icon{background:#e9e9f5;color:#66699b}
+
+/* Richer filters and catalogue cards; photos remain the main visual attraction. */
+.category-tabs button,.event-filters button,.filter-row button,.admin-tabs button{background:#fffefa;border-color:#e7dfd2;color:#63756b}
+.category-tabs button.selected,.event-filters button.active,.filter-row button.active{background:#1e4b40;border-color:#1e4b40;color:#fff}
+.catalogue-disclaimer{background:#fff0e4!important;border-left-color:#cf896d!important;color:#66564c!important}
+.product-grid{gap:18px}
+.product-card{background:#fffefa;border-color:#e9dfd2;box-shadow:0 8px 22px rgba(45,65,52,.075)}
+.product-card:hover{box-shadow:0 17px 34px rgba(45,65,52,.13)}
+.product-image{background:#f3e9db}
+.product-image img{filter:saturate(1.04) contrast(1.015)}
+.add-product{background:#fffefa;color:#1e4b40;box-shadow:0 5px 16px rgba(30,75,64,.17)}
+.product-info button{background:#1e4b40;color:#fff}
+.product-info button:hover{background:#347866}
+.budget-box,.summary-card{background:#edf4eb;border-color:#dce9dc}
+.budget-input{accent-color:#286454}
+.form-note,.catalogue-disclaimer,.optional-label{color:#718077}
+.auth-screen{background:#fffaf2}
+.auth-panel{background:#fffefa}
+.auth-reassurance{background:#edf5ed;border-color:#d9e9dc;color:#45654f}
+.auth-error{background:#fff0eb;border-color:#f0d1c6;color:#9d5745}
+
+/* Softer overlays, but keep the drawer clearly separated from the page. */
+.nav-scrim{background:rgba(18,43,35,.42);backdrop-filter:blur(3px)}
+.mobile-drawer{background:#fffefa}
+.mobile-menu{color:#1e4b40}
+.mobile-menu:hover{background:#edf5ed}
+
+@media(max-width:760px){
+  .workspace-header{background:#fffefa}
+  .page-content{background:#f7f4ed}
+  .welcome-banner{border-radius:16px}
+  .product-card{border-radius:15px;box-shadow:0 7px 19px rgba(45,65,52,.075)}
+  .product-info button{background:#1e4b40;color:#fff;min-height:42px}
+  .catalogue-disclaimer{background:#fff0e4!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  .product-card,.btn,.side-nav button{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+}

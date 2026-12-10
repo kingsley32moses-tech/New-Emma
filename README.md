@@ -57,11 +57,20 @@ Production refuses to start without `DATABASE_URL`; local development can use th
 - Back up the Supabase database and restrict access to database credentials.
 - The health check confirms database connectivity, not every business workflow.
 
+## V21 workflow reliability update
+
+- Authenticated event drafts now retain valid preferred dates.
+- The business overview counts confirmed events using the same `Confirmed` status used by the API.
+- Business owners can select staff permissions when creating a team account.
+- The team invitation form remains subject to the backend permission allow-list.
+
+See `CHANGELOG-v21.md` for verification details. A full production build must still be run after dependencies are installed.
+
 ## Connected functionality and current boundaries
 
-The API supports customer registration/login, customer profile updates, authenticated customer event drafts, event enquiry intake, customer event ownership/listing, event status review, catalogue and inventory API foundations, quote creation, event messages, team member creation and a health endpoint. Only the event enquiry/account/review path is substantially connected to the visible UI. Other admin sections still contain explanatory or preview content. Inventory checks do not reserve stock; availability is advisory; no payment gateway, email/SMS/WhatsApp delivery, quote acceptance, automated reservation, or full operational notification workflow is implemented.
+The API supports customer registration/login, customer profile updates, authenticated customer event drafts, event enquiry intake, customer event ownership/listing, event status review, catalogue management, inventory records and adjustments, date-range stock reservations, quote creation and response, event messages, team member creation and a health endpoint. The admin UI now exposes catalogue creation/archive, inventory movements, reservation creation, return and release actions. Reservations account for overlapping date ranges in this system but cannot account for offline bookings, unrecorded stock loss, staff or venue constraints. No payment gateway or automated email/SMS/WhatsApp delivery is implemented.
 
-The public website now includes expanded services, occasion, portfolio-inspiration and planning-process sections. Customer registration is exposed directly in desktop navigation and the mobile menu; signed-in customers can save drafts and update their profile through the API. Guest drafts remain local to the browser. The customer account flow does not yet include email verification, password reset or profile photo upload. Production bearer-token sessions are stored as SHA-256 hashes in PostgreSQL, expire after 30 days by default (configurable with `SESSION_TTL_DAYS`, maximum 90), and survive ordinary backend restarts. Local development continues to use in-memory sessions. Messaging and notifications still include demo/local-only behaviours. Treat this as a deployable pilot foundation, not a fully completed event-management SaaS. Replace sample catalogue entries, prices and photography with business-approved material before public launch. Test customer/admin workflows on desktop and Android after deployment.
+The public website now includes expanded services, occasion, portfolio-inspiration and planning-process sections. The event planner loads active business catalogue entries from the API when the business has configured its catalogue; illustrative fallback items remain for an empty catalogue. Customer registration is exposed directly in desktop navigation and the mobile menu; signed-in customers can save drafts and update their profile through the API. Guest drafts remain local to the browser. The customer account flow does not yet include email verification, password reset or profile photo upload. Production bearer-token sessions are stored as SHA-256 hashes in PostgreSQL, expire after 30 days by default (configurable with `SESSION_TTL_DAYS`, maximum 90), and survive ordinary backend restarts. Local development continues to use in-memory sessions. Messaging and notifications still include demo/local-only behaviours. Treat this as a deployable pilot foundation, not a fully completed event-management SaaS. Replace sample catalogue entries, prices and photography with business-approved material before public launch. Test customer/admin workflows on desktop and Android after deployment.
 
 ### Render database connection diagnostics
 
@@ -105,7 +114,7 @@ This is an expanded operational platform foundation, not a complete automated bo
 - Automated email, SMS or WhatsApp delivery.
 - Password reset, email verification and forced first-login password change for staff.
 - Real-time message delivery/push notifications (messages are persisted and load when the conversation is opened/refreshed).
-- Inventory reservations, stock movements, rental returns and date-conflict prevention. The current inventory feature records on-hand quantities only.
+- Physical stock audits, damaged/lost stock handling, partial returns, and inventory reservations for bookings created outside this application. Current reservations are manually recorded by staff and only coordinate inventory entries in this system.
 - Multi-line quote editor, PDF quote/invoice generation, signatures and payment terms enforcement. The current quote builder creates one priced line at a time.
 - Actual completed-work portfolio photography, approved service descriptions and verified prices. Current image references and catalogue prices remain illustrative and should be replaced with business-approved material.
 
@@ -131,3 +140,13 @@ Before deployment, run `npm install` and `npm run build` in the project director
 ## v13 customer experience update
 
 The v13 update makes the public planning journey celebration-led: visitors can begin choosing an occasion and styling before creating an account. A customer account is requested when they are ready to submit the completed event brief, so registration does not interrupt initial exploration. The registration form includes password visibility, confirmation and inline error feedback. The forest-green, ivory and champagne identity is retained with restrained warm accents. See `CHANGELOG-v13.md` for details.
+
+
+## V22 — Catalogue and inventory operations
+
+- Added catalogue item creation and archival from the admin workspace. Active catalogue entries are served by the public catalogue API and replace the illustrative planner list when configured.
+- Added date-range inventory reservations linked to existing event requests. Overlapping active reservations are included when checking available quantities; oversubscribed requests are rejected.
+- Added stock adjustments with a required reason and an audit movement record. Adjustments cannot reduce stock below the highest simultaneous active reservation quantity.
+- Added reservation release and return actions, plus movement history in the admin workspace.
+- Existing JSONB/PostgreSQL and local JSON stores are extended with defaulted reservation and movement arrays; no SQL migration is required and existing event/user records are preserved.
+- Payment collection, automated messaging delivery, physical stock audit workflows, and coordination with offline bookings remain outside this release.
