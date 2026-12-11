@@ -1,0 +1,201 @@
+/* V27 — editorial experience refinement. Presentation-only: no event or booking logic changes. */
+:root {
+  --v27-ink: #3b302d;
+  --v27-muted: #76665e;
+  --v27-paper: #fffaf5;
+  --v27-blush: #f1e1da;
+  --v27-rose: #a95f57;
+  --v27-line: #e7d8ce;
+  --v27-forest: #43594a;
+}
+
+/* Landing hero: the new locally bundled celebration image is an intentional mood image,
+   not a claim that this is a completed Emma's Decor project. */
+.hero {
+  min-height: 720px;
+  height: min(820px, 94vh);
+  padding: 120px 9% 76px;
+  background-position: center 54%;
+  isolation: isolate;
+}
+.hero:before {
+  background: linear-gradient(90deg, rgba(45,34,30,.77) 0%, rgba(55,39,34,.49) 43%, rgba(55,39,34,.08) 78%),
+              linear-gradient(0deg, rgba(42,31,27,.23), transparent 42%);
+}
+.hero-content { max-width: 650px; }
+.hero-content .eyebrow.light { color: #f8e8dc; letter-spacing: 2.2px; }
+.hero h1 {
+  max-width: 650px;
+  font-size: clamp(56px, 6.8vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -2.5px;
+  margin: 25px 0 20px;
+}
+.hero h1 i { color: #f2cfc0; }
+.hero-content>p { max-width: 490px; font-size: 15px; line-height: 1.85; color: #fff8f1; }
+.hero-buttons { margin-top: 32px; gap: 25px; }
+.hero-buttons .btn.cream {
+  min-height: 54px; padding: 0 25px; border-radius: 3px;
+  background: #fff7ef !important; color: #503a33 !important;
+  box-shadow: 0 12px 28px rgba(31,22,18,.18) !important;
+}
+.hero-buttons .btn.cream:hover { background: #f2d8cb !important; }
+.hero .under-link { color: #fff8f1; border-color: rgba(255,248,241,.7); }
+.hero-note { margin-top: 72px; color: rgba(255,246,237,.85); }
+.hero-stamp { display: none; }
+
+/* Occasion tiles on the public homepage: editorial image-led cards with clear labels. */
+.experience-section { padding-top: 100px; padding-bottom: 108px; }
+.experience-section .section-top { align-items: end; margin-bottom: 34px; }
+.experience-section .section-top h2 { color: var(--v27-ink); }
+.experience-grid { grid-template-columns: 1.12fr 1fr 1fr; grid-template-rows: 300px 300px; gap: 15px; }
+.experience-card, .experience-card.large {
+  height: auto; min-height: 0; grid-row: auto; border-radius: 3px;
+  background: #d9c9bd; box-shadow: 0 12px 28px rgba(65,45,36,.09);
+}
+.experience-card.large { grid-row: span 2; }
+.experience-card img { object-position: center; }
+.experience-card:after {
+  inset: 0;
+  background: linear-gradient(180deg, rgba(37,27,24,.02) 18%, rgba(37,27,24,.10) 45%, rgba(37,27,24,.78) 100%);
+}
+.experience-card>div { left: 25px; right: 22px; bottom: 25px; }
+.experience-card span { display: inline-block; color: #f6d9c8; font-size: 8px; letter-spacing: 1.8px; margin-bottom: 3px; }
+.experience-card h3 { font-size: clamp(25px, 2.4vw, 34px); margin: 8px 0 6px; }
+.experience-card p { max-width: 290px; font-size: 11px; line-height: 1.65; color: #fff7f0; margin: 0; }
+.experience-card:hover img { transform: scale(1.035); }
+
+/* Event studio heading: a clear editorial masthead, then a quieter step tracker. */
+.event-builder { max-width: 1420px; }
+.builder-heading {
+  position: relative; align-items: center !important; gap: 36px;
+  padding: 29px 32px 27px; margin: 0 0 26px;
+  background: linear-gradient(112deg, #fffaf5 0%, #f5e9e1 100%);
+  border: 1px solid var(--v27-line); border-radius: 3px;
+}
+.builder-heading:after {
+  content: ''; position: absolute; right: 30px; top: 22px; bottom: 22px;
+  width: 1px; background: #dfc9bc;
+}
+.builder-heading>div:first-child { max-width: 650px; }
+.builder-heading .eyebrow { color: #a36b5e; }
+.builder-heading h1 {
+  color: var(--v27-ink); font-size: clamp(31px, 3.5vw, 46px);
+  line-height: 1.12; letter-spacing: -1.2px; margin: 11px 0 9px;
+}
+.builder-heading h1 i { color: var(--v27-rose); }
+.builder-heading p { color: var(--v27-muted); font-size: 12px; line-height: 1.7; max-width: 560px; }
+.builder-progress { position: relative; z-index: 1; min-width: 300px; padding: 0 8px 0 0; }
+.builder-progress>span { color: #93857e; }
+.builder-progress>span b { border-radius: 50%; background: #fffaf5; border-color: #d9c7bc; color: #79675f; }
+.builder-progress>span.active { color: #75483f; }
+.builder-progress>span.active b { background: var(--v27-rose); border-color: var(--v27-rose); color: white; }
+.builder-progress>i { background: #dfcfc5; }
+.builder-progress>i.done { background: var(--v27-rose); }
+
+/* Occasion selection cards: more breathing room, stronger hierarchy, less tiny overlay copy. */
+.occasion-grid { gap: 18px; margin: 22px 0 28px; }
+.occasion-card {
+  min-height: 310px; border: 1px solid #e4d4ca; border-radius: 3px;
+  color: #fff; background: #d7c6bb; box-shadow: 0 9px 24px rgba(70,48,38,.07);
+  transition: box-shadow .22s, border-color .22s, transform .22s;
+}
+.occasion-card img { filter: saturate(.88); }
+.occasion-card:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(70,48,38,.15); }
+.occasion-shade {
+  background: linear-gradient(180deg, rgba(40,29,26,.03) 5%, rgba(40,29,26,.02) 34%, rgba(40,29,26,.72) 100%);
+}
+.occasion-number { top: 20px; left: 22px; color: #fff8ef; font-size: 9px; letter-spacing: 1.8px; }
+.occasion-copy { left: 23px; right: 22px; bottom: 62px; gap: 8px; }
+.occasion-copy b { font-size: clamp(26px, 2.8vw, 37px); line-height: 1.05; }
+.occasion-copy small { max-width: 300px; font-size: 11px; line-height: 1.55; color: rgba(255,250,245,.92); }
+.occasion-cta {
+  left: 23px; bottom: 20px; padding-bottom: 6px;
+  color: #fff8ef; border-color: rgba(255,237,223,.72);
+  font-size: 9px; letter-spacing: .8px; text-transform: uppercase;
+}
+.occasion-check {
+  top: 16px; right: 16px; width: 35px; height: 35px;
+  border: 1px solid rgba(255,255,255,.65); background: #fff8ef; color: #8e554b;
+}
+.occasion-card.chosen { outline: 3px solid #b66f63; outline-offset: -3px; }
+.occasion-card.chosen .occasion-shade { background: linear-gradient(180deg, rgba(73,42,36,.12), rgba(55,34,30,.78)); }
+.builder-bottom { border-top-color: var(--v27-line); }
+.builder-bottom p { color: #766a62; }
+.builder-bottom p svg { color: #6d8a70; }
+
+/* Styling catalogue: consistent editorial product tiles and calmer selection panel. */
+.selected-occasion-banner { border-radius: 3px; background: #495f4e; }
+.selected-occasion-banner img { opacity: .56; filter: saturate(.82); }
+.selected-occasion-banner:after { background: linear-gradient(90deg, rgba(48,61,49,.88), rgba(48,61,49,.18)); }
+.catalog-toolbar h2 { color: var(--v27-ink); font-size: 32px; }
+.catalog-toolbar p { color: var(--v27-muted); line-height: 1.6; }
+.catalogue-disclaimer { background: #f6ece5; border-left-color: #b66f63; color: #6f5d55; }
+.category-tabs { gap: 8px; flex-wrap: wrap; }
+.category-tabs button { border-radius: 2px; border-color: #e5d7ce; background: #fffaf5; color: #76665e; }
+.category-tabs button.selected { background: #a95f57; border-color: #a95f57; color: white; }
+.product-grid { gap: 16px; }
+.product-card { border: 1px solid #e7d9d0; border-radius: 3px; background: #fffaf5; box-shadow: 0 6px 18px rgba(69,48,39,.05); }
+.product-image { height: 178px; background: #eaded5; }
+.product-image img { filter: saturate(.9); }
+.add-product { border-radius: 2px; background: #fffaf5 !important; color: #92564d !important; border: 1px solid #e3d1c6; }
+.product-info { padding: 15px 15px 14px; }
+.product-info>small { color: #a66a5e; letter-spacing: 1.2px; text-transform: uppercase; font-size: 8px; }
+.product-info>b { color: var(--v27-ink); font-size: 16px; line-height: 1.3; }
+.product-info p { color: #7b6d65; font-size: 10px; line-height: 1.6; }
+.product-info>div { border-top: 1px solid #eee2da; padding-top: 12px; margin-top: 12px; }
+.product-info strong { color: #4c5e4d; }
+.product-info button { border-radius: 2px; background: #a95f57 !important; border-color: #a95f57 !important; }
+.selection-panel { border-radius: 3px; background: #fffaf5; }
+.selection-title h3 { color: var(--v27-ink); }
+.budget-box { background: #f5ebe4; border: 1px solid #ead9cf; }
+.brief-occasion { background: #f5ebe4; border: 1px solid #ead9cf; }
+
+@media (max-width: 1100px) {
+  .experience-grid { grid-template-rows: 270px 270px; }
+  .builder-heading { align-items: flex-start !important; flex-direction: column; }
+  .builder-heading:after { display: none; }
+  .builder-progress { width: min(100%, 520px); }
+}
+@media (max-width: 800px) {
+  .hero { min-height: 650px; height: auto; padding: 115px 7% 58px; background-position: 58% center; }
+  .hero:before { background: linear-gradient(90deg, rgba(45,34,30,.72), rgba(55,39,34,.22)), linear-gradient(0deg, rgba(42,31,27,.28), transparent 50%); }
+  .experience-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 320px 250px 250px; }
+  .experience-card.large { grid-column: 1 / -1; grid-row: auto; }
+  .builder-heading { padding: 23px 21px; }
+  .occasion-card { min-height: 265px; }
+}
+@media (max-width: 560px) {
+  .hero { min-height: 620px; padding: 112px 7% 42px; background-position: 62% center; }
+  .hero h1 { font-size: clamp(46px, 12vw, 61px); letter-spacing: -1.7px; }
+  .hero-content>p { font-size: 12px; line-height: 1.75; max-width: 330px; }
+  .hero-buttons { align-items: flex-start; flex-direction: column; gap: 17px; }
+  .hero-note { margin-top: 42px; font-size: 7px; letter-spacing: 1.2px; }
+  .experience-section { padding: 66px 6%; }
+  .experience-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 210px 210px; gap: 9px; }
+  .experience-card.large { grid-column: 1 / -1; }
+  .experience-card>div { left: 14px; right: 12px; bottom: 15px; }
+  .experience-card h3 { font-size: 23px; }
+  .experience-card p { font-size: 9px; line-height: 1.45; }
+  .experience-card span { font-size: 6px; letter-spacing: 1px; }
+  .builder-heading { padding: 19px 15px; gap: 16px; margin-bottom: 18px; }
+  .builder-heading h1 { font-size: 30px; }
+  .builder-heading p { font-size: 11px; }
+  .builder-progress { gap: 6px; }
+  .builder-progress>span { grid-template-columns: 25px auto; gap: 5px; }
+  .builder-progress>span b { width: 25px; height: 25px; font-size: 9px; }
+  .builder-progress>span small { font-size: 8px; }
+  .occasion-grid { grid-template-columns: 1fr; gap: 12px; margin: 17px 0 21px; }
+  .occasion-card { min-height: 220px; }
+  .occasion-copy { left: 17px; bottom: 51px; }
+  .occasion-copy b { font-size: 27px; }
+  .occasion-copy small { font-size: 10px; }
+  .occasion-number { left: 17px; top: 15px; }
+  .occasion-cta { left: 17px; bottom: 16px; }
+  .occasion-check { right: 12px; top: 12px; }
+  .product-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .product-image { height: 118px; }
+  .product-info { padding: 10px; }
+  .product-info>b { font-size: 13px; }
+  .product-info p { font-size: 9px; }
+}

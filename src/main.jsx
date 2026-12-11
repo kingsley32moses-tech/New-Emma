@@ -9,10 +9,11 @@ import './surfaces-buttons-v20.css';
 import './luxury-editorial-v24.css';
 import './celebration-color-v25.css';
 import './celebration-polish-v26.css';
+import './editorial-experience-v27.css';
 
 const photo = {
- hero:'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=88',
- wedding:'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
+ hero:'/images/celebration-hero.png',
+ wedding:'/images/celebration-hero.png',
  birthday:'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85',
  corporate:'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85',
  bridal:'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85',
