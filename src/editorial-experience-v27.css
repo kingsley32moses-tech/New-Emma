@@ -199,3 +199,18 @@
   .product-info>b { font-size: 13px; }
   .product-info p { font-size: 9px; }
 }
+
+/* V28 — brighter, natural wedding photography treatment. */
+.hero {
+  background-position: center 48%;
+}
+.hero:before {
+  background: linear-gradient(90deg, rgba(40,34,29,.47) 0%, rgba(49,39,32,.24) 42%, rgba(49,39,32,.015) 78%),
+              linear-gradient(0deg, rgba(42,31,27,.12), transparent 48%);
+}
+@media (max-width: 760px) {
+  .hero:before {
+    background: linear-gradient(90deg, rgba(40,34,29,.38), rgba(49,39,32,.12)),
+                linear-gradient(0deg, rgba(42,31,27,.20), transparent 65%);
+  }
+}
