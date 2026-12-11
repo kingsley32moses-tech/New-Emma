@@ -1,0 +1,76 @@
+/* V35 — cohesive experience layer. Keeps the established forest/ivory palette and hero overlay. */
+:root { --ed-forest:#294638; --ed-forest-deep:#20392f; --ed-ivory:#fbf8f2; --ed-paper:#fffdf9; --ed-blush:#f3e7df; --ed-rose:#a65f4b; --ed-ink:#2d332d; --ed-muted:#747970; --ed-line:#e6dfd4; }
+html { scroll-behavior:smooth; }
+body { color:var(--ed-ink); }
+button, input, select, textarea { font:inherit; }
+button { -webkit-tap-highlight-color:transparent; }
+:where(a,button,input,select,textarea,[tabindex]):focus-visible { outline:3px solid rgba(166,95,75,.55); outline-offset:3px; }
+img { max-width:100%; }
+/* Public brand: natural editorial rhythm, no additional darkening of the hero. */
+.site-header { position:sticky; top:0; z-index:30; backdrop-filter:saturate(130%) blur(12px); }
+.hero { isolation:isolate; }
+.hero-content { max-width:760px; }
+.services-grid article, .portfolio-grid figure { min-width:0; overflow:hidden; }
+.services-grid article { background:var(--ed-paper); border:1px solid var(--ed-line); }
+.service-photo, .portfolio-image-link img { display:block; width:100%; object-fit:cover; }
+.service-card-copy p, .portfolio-heading p { max-width:58ch; }
+.portfolio-image-link figcaption { pointer-events:none; }
+/* Planning studio and workspace: reduce template-like boxes and improve mobile hierarchy. */
+.workspace { min-width:0; }
+.workspace-header { position:sticky; top:0; z-index:25; }
+.workspace-head-actions { min-width:0; }
+.breadcrumb { min-width:0; }
+.page-content { min-width:0; }
+.panel, .event-record, .quote-record, .notification-item { box-shadow:0 5px 22px rgba(39,52,42,.035); }
+.event-filters button { white-space:nowrap; }
+.event-search input { min-width:0; }
+.event-record-main, .event-row-copy { overflow-wrap:anywhere; }
+.status-pill { max-width:100%; white-space:normal; text-align:center; }
+/* Honest calendar semantics: request dates and confirmed bookings are not interchangeable. */
+.mini-calendar .cal-grid button.has-event i { background:#c58d70; }
+.mini-calendar .cal-grid button.confirmed-event i { background:#496b53; }
+.calendar-legend { display:flex; flex-wrap:wrap; gap:12px 20px; }
+.calendar-legend .legend-dot.pending { background:#c58d70; }
+.calendar-legend .legend-dot.booked { background:#496b53; }
+/* Product catalogue: price-on-request is a first-class state, not a zero price. */
+.product-card { min-width:0; overflow:hidden; }
+.product-card .product-info { min-width:0; }
+.product-card .product-info>div { align-items:center; gap:10px; flex-wrap:wrap; }
+.product-card .product-info strong { overflow-wrap:anywhere; }
+.product-image img { display:block; width:100%; height:100%; object-fit:cover; }
+/* Forms and account screens. */
+.auth-form-wrap, .auth-panel, .form-grid, .settings-panel { min-width:0; }
+input, select, textarea { max-width:100%; }
+input[type=number] { font-variant-numeric:tabular-nums; }
+.toast { max-width:min(92vw,520px); overflow-wrap:anywhere; }
+@media (max-width:800px) {
+  .site-header { padding-top:env(safe-area-inset-top,0px); }
+  .workspace-header { gap:8px; }
+  .workspace-head-actions .today-label { display:none; }
+  .workspace-head-actions .avatar { display:none; }
+  .workspace-head-actions .workspace-signin { min-height:38px; padding-inline:11px; font-size:11px; }
+  .page-heading { align-items:flex-start; gap:14px; }
+  .heading-actions { width:100%; display:flex; flex-wrap:wrap; }
+  .heading-actions .btn { flex:1 1 145px; justify-content:center; }
+  .event-toolbar { min-width:0; }
+  .event-filters { max-width:100%; }
+  .events-table { min-width:0; }
+  .quote-history-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+  .quote-history-row small { overflow-wrap:anywhere; }
+  .notification-item { align-items:flex-start; }
+  .chat-input { display:flex; gap:8px; }
+  .chat-input input { min-width:0; flex:1; }
+}
+@media (max-width:420px) {
+  .workspace-header { padding-inline:10px; }
+  .workspace-header .breadcrumb { font-size:12px; }
+  .workspace-head-actions .workspace-signin { max-width:112px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .page-content { padding-inline:14px; }
+  .page-heading h1 { font-size:clamp(28px,8vw,38px); }
+  .event-record { min-width:0; }
+  .event-record-main>small { overflow-wrap:anywhere; }
+  .chat-input .btn { padding-inline:12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}

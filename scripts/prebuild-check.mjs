@@ -9,6 +9,10 @@ const required = [
   'src/main.jsx',
   'src/style.css',
   'src/design-system.css',
+  'src/design-system-v35.css',
+  'src/components/PlanningComponents.jsx',
+  'public/images/celebration-fallback.svg',
+  'CHANGELOG-v35.md',
   'src/color-refresh-v18.css',
   'src/typography-v19.css',
   'src/surfaces-buttons-v20.css',
@@ -29,4 +33,18 @@ for (const name of ['vite', '@vitejs/plugin-react', 'react', 'react-dom', 'lucid
   }
 }
 
-console.log(`Build preflight passed (Node ${process.versions.node}).`);
+const appSource = fs.readFileSync(path.join(root, 'src/main.jsx'), 'utf8');
+const cssImports = appSource.match(/import\s+['"][^'"]+\.css['"]/g) || [];
+if (cssImports.length !== 1 || !appSource.includes("import './design-system-v35.css';")) {
+  console.error('Build preflight failed: expected one consolidated V35 stylesheet import.');
+  process.exit(1);
+}
+if (!appSource.includes('emma-guest-drafts') || !appSource.includes('Price to be confirmed')) {
+  console.error('Build preflight failed: guest draft preservation or honest pricing states are missing.');
+  process.exit(1);
+}
+if (appSource.includes("'/images/celebration-hero.png'")) {
+  console.error('Build preflight failed: obsolete generated hero asset is still referenced.');
+  process.exit(1);
+}
+console.log(`Build preflight passed (Node ${process.versions.node}); V35 components and consolidated design system found.`);

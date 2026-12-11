@@ -1,0 +1,76 @@
+/* V32 — repair the dark editorial quote section shown in the mobile screenshot.
+   This is separate from the homepage hero; its overlay and darkness are untouched. */
+.quote-section {
+  color: #fffaf4 !important;
+  background: #28382d !important;
+}
+.quote-section .quote-copy {
+  color: #fffaf4 !important;
+  min-width: 0;
+}
+.quote-section .quote-copy .eyebrow,
+.quote-section .quote-copy .eyebrow.light {
+  color: #ead8bd !important;
+}
+.quote-section .quote-copy h2 {
+  color: #fffaf4 !important;
+  text-shadow: none !important;
+}
+.quote-section .quote-copy h2 i {
+  color: #e7cba5 !important;
+}
+.quote-section .quote-copy p {
+  color: #e3e9e1 !important;
+  opacity: 1 !important;
+}
+.quote-section .quote-copy .btn.cream {
+  color: #3b302b !important;
+  background: #fff5eb !important;
+}
+.quote-section .quote-image {
+  min-width: 0;
+  background-size: cover;
+  background-position: center center;
+}
+
+@media (max-width: 760px) {
+  .quote-section {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(230px, 58vw) auto !important;
+    min-height: 0 !important;
+  }
+  .quote-section .quote-image {
+    display: block !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 230px !important;
+    max-height: 340px;
+    opacity: 1 !important;
+    filter: none !important;
+    background-size: cover !important;
+    background-position: center 48% !important;
+  }
+  .quote-section .quote-copy {
+    align-self: stretch;
+    padding: 44px 7% 48px !important;
+  }
+  .quote-section .quote-copy h2 {
+    max-width: 15ch;
+    font-size: clamp(35px, 9vw, 43px) !important;
+    line-height: 1.12 !important;
+    margin: 20px 0 18px !important;
+  }
+  .quote-section .quote-copy p {
+    max-width: 38ch;
+    font-size: 13px !important;
+    line-height: 1.75 !important;
+    margin: 0 0 24px !important;
+  }
+  .quote-section .quote-copy .btn.cream {
+    min-height: 50px;
+    padding: 0 22px;
+    width: auto;
+    max-width: 100%;
+  }
+}

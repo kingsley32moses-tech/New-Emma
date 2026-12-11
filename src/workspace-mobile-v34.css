@@ -1,0 +1,117 @@
+/* V34 — customer workspace polish: scroll-safe drawer, readable support card and compact event filters/cards. */
+.sidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226,232,222,.28) transparent;
+  height: 100vh;
+  height: 100dvh;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+.side-bottom { margin-top: auto; flex: 0 0 auto; }
+.sidebar .help-card {
+  background: #294b40;
+  border: 1px solid rgba(232,222,199,.26);
+  border-radius: 8px;
+  padding: 16px 15px;
+}
+.sidebar .help-card b {
+  display: block;
+  color: #fff8ed !important;
+  font: 500 19px/1.25 'Playfair Display', serif;
+  margin: 0 0 9px;
+}
+.sidebar .help-card p {
+  color: #e1e9df !important;
+  font-size: 11px;
+  line-height: 1.65;
+  margin: 0 0 10px;
+}
+.sidebar .help-card button {
+  color: #f0d5a0 !important;
+  font-size: 11px;
+  font-weight: 650;
+  min-height: 36px;
+}
+.event-toolbar { align-items: stretch; }
+.event-filters { min-width: 0; }
+.filter-row { justify-content: space-between; gap: 12px; }
+.filter-row .form-note { max-width: 560px; line-height: 1.5; }
+.event-record { border-radius: 0; }
+.event-record-main { min-width: 0; }
+.event-record-main>small { flex-wrap: wrap; line-height: 1.5; }
+.event-record>.subtle-btn { white-space: nowrap; }
+@media (max-width: 800px) {
+  .sidebar { width: min(86vw, 340px); padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .side-brand { padding-bottom: 22px; }
+  .workspace-label { margin-top: 22px; }
+  .side-nav { gap: 3px; }
+  .side-nav button { min-height: 48px; padding: 12px 13px; font-size: 13px; }
+  .side-bottom { margin-top: 22px; }
+  .sidebar .help-card { margin-bottom: 12px; }
+  .profile-row { padding-top: 13px; }
+  .event-toolbar { display: grid; gap: 11px; }
+  .event-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 2px 1px 8px;
+    margin-right: -2px;
+    scroll-snap-type: x proximity;
+  }
+  .event-filters::-webkit-scrollbar { display: none; }
+  .event-filters button {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 11px;
+    scroll-snap-align: start;
+  }
+  .event-search { min-height: 46px; border-radius: 7px; }
+  .filter-row {
+    display: grid;
+    justify-content: stretch;
+    gap: 7px;
+    margin: 12px 0 14px;
+    padding: 11px 12px;
+    border: 1px solid #e8e2d7;
+    border-radius: 7px;
+    background: #fbf9f4;
+  }
+  .filter-row>span:first-child { color: #52634f; font-size: 11px; font-weight: 700; }
+  .filter-row .form-note { font-size: 10px; color: #777d72; }
+  .event-record {
+    display: grid;
+    grid-template-columns: 38px minmax(0,1fr) auto;
+    grid-template-areas: 'icon main status' 'icon action action';
+    align-items: start;
+    gap: 9px 11px;
+    padding: 15px 13px;
+  }
+  .event-record-icon { grid-area: icon; width: 38px; height: 38px; border-radius: 7px; }
+  .event-record-main { grid-area: main; }
+  .event-record-main>b { font-size: 16px; line-height: 1.3; }
+  .event-record-main>span { font-size: 10px; margin-top: 5px; }
+  .event-record-main>small { font-size: 10px; margin-top: 8px; color: #737b70; }
+  .event-record>.status-pill { grid-area: status; align-self: start; }
+  .event-record>.subtle-btn {
+    grid-area: action;
+    justify-self: end;
+    margin: 3px 0 0;
+    min-height: 38px;
+    padding: 0 2px;
+    font-size: 11px;
+  }
+  .record-budget { display: none; }
+  .events-table { border-radius: 10px; overflow: hidden; }
+  .event-detail { border-radius: 10px; }
+  .page-content { padding-bottom: 34px; }
+}
+@media (max-width: 390px) {
+  .sidebar { width: min(90vw, 330px); }
+  .event-record { grid-template-columns: 34px minmax(0,1fr); grid-template-areas: 'icon main' 'icon status' '. action'; }
+  .event-record>.status-pill { justify-self: start; }
+  .event-record>.subtle-btn { justify-self: stretch; justify-content: center; border-top: 1px solid #efeee8; margin-top: 3px; }
+}
