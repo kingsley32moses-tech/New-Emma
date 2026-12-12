@@ -150,3 +150,18 @@ The v13 update makes the public planning journey celebration-led: visitors can b
 - Added reservation release and return actions, plus movement history in the admin workspace.
 - Existing JSONB/PostgreSQL and local JSON stores are extended with defaulted reservation and movement arrays; no SQL migration is required and existing event/user records are preserved.
 - Payment collection, automated messaging delivery, physical stock audit workflows, and coordination with offline bookings remain outside this release.
+
+
+## V37 — Luxury editorial and inspiration update
+
+V37 builds on the V36 source without replacing its React/Vite frontend, Express API, PostgreSQL JSONB storage, authentication or existing customer and admin workflows.
+
+- Refines the public site, planning workspace, sidebar, buttons, cards, catalogue and mobile layouts.
+- Adds event palette and styling preferences to the existing event enquiry and draft data.
+- Expands catalogue category grouping and searches names, descriptions and category text.
+- Adds an inspiration collection with event, palette and style filters, plus a customer mood board with account-backed storage and guest-local transfer.
+- Uses the existing `emma_app_state` payload; the mood-board addition is backward-compatible and does not require a destructive migration.
+
+### Remaining production requirements
+
+This release does not implement or claim a live payment gateway, verified receipt processing, automated WhatsApp/email/SMS delivery, downloadable PDF quotations, customer review verification, full staff task assignment/checklists, or a complete booking conflict engine. These require further feature work and/or external provider credentials. The existing calendar is an event-request view, not a live public availability guarantee. Catalogue example entries and photographs must be replaced with business-approved content before launch.

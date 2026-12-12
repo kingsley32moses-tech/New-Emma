@@ -61,7 +61,7 @@ app.use(cors({origin:(origin,cb)=>{const sameRenderOrigin=!!process.env.RENDER_E
 app.use(express.json({ limit: '1mb' }));
 app.use((req,res,next)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('X-Frame-Options','SAMEORIGIN');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');next();});
 
-const emptyStore = () => ({ users: [], events: [], catalogue: [], inventory: [], inventoryReservations: [], inventoryMovements: [], quotes: [], messages: [], notifications: [], audit: [] });
+const emptyStore = () => ({ users: [], events: [], catalogue: [], inventory: [], inventoryReservations: [], inventoryMovements: [], quotes: [], messages: [], notifications: [], moodBoards: [], audit: [] });
 let store = emptyStore();
 let writeQueue = Promise.resolve();
 const id = () => crypto.randomUUID();
@@ -207,7 +207,7 @@ function validDate(value){return validIsoDate(value)&&value>=new Date().toISOStr
 function safeEvent(body){
  const name=clean(body.name),type=clean(body.type),person=clean(body.person),contact=clean(body.contact),date=clean(body.date);
  if(!name||!type||!person||!contact||!validDate(date))return null;
- return {name:name.slice(0,120),type:type.slice(0,60),person:person.slice(0,120),contact:contact.slice(0,180),date,venue:clean(body.venue).slice(0,240),notes:clean(body.notes).slice(0,5000),budget:Math.max(0,Math.min(Number(body.budget)||0,100000000000)),guestCount:Math.max(0,Math.min(parseInt(body.guestCount,10)||0,100000)),selected:Array.isArray(body.selected)?body.selected.slice(0,100):[]};
+ return {name:name.slice(0,120),type:type.slice(0,60),person:person.slice(0,120),contact:contact.slice(0,180),date,venue:clean(body.venue).slice(0,240),notes:clean(body.notes).slice(0,5000),budget:Math.max(0,Math.min(Number(body.budget)||0,100000000000)),guestCount:Math.max(0,Math.min(parseInt(body.guestCount,10)||0,100000)),selected:Array.isArray(body.selected)?body.selected.slice(0,100):[],palette:clean(body.palette).slice(0,80),style:clean(body.style).slice(0,80)};
 }
 app.get('/api/health',async(_,res)=>{try{if(pgPool)await pgPool.query('SELECT 1');res.json({ok:true,service:"Emma's Decor MW API",storage:pgPool?'postgresql-jsonb':'persistent-json-fallback',version:6});}catch(error){console.error('Health check database failure:',error.message);res.status(503).json({ok:false,service:"Emma's Decor MW API",error:'Database unavailable'});}});
 
@@ -247,7 +247,7 @@ app.post('/api/events/drafts',auth,async(req,res)=>{
  const clientDraftId=clean(req.body?.clientDraftId).slice(0,120);
  if(clientDraftId){const existing=store.events.find(e=>e.customerId===req.user.id&&e.sourceDraftId===clientDraftId);if(existing)return res.json({event:existing,reused:true});}
  const name=clean(req.body?.name)||`Untitled ${clean(req.body?.type)||'event'}`;
- const event={id:id(),name:name.slice(0,120),type:clean(req.body?.type).slice(0,60)||'Other',person:clean(req.body?.person).slice(0,120),contact:clean(req.body?.contact).slice(0,180),date:validIsoDate(clean(req.body?.date))?clean(req.body.date):'',venue:clean(req.body?.venue).slice(0,240),notes:clean(req.body?.notes).slice(0,5000),budget:Math.max(0,Math.min(Number(req.body?.budget)||0,100000000000)),guestCount:Math.max(0,Math.min(parseInt(req.body?.guestCount,10)||0,100000)),selected:Array.isArray(req.body?.selected)?req.body.selected.slice(0,100):[],status:'Draft',createdAt:now(),updatedAt:now(),customerId:req.user.id,source:'customer-draft',...(clientDraftId?{sourceDraftId:clientDraftId}:{})};
+ const event={id:id(),name:name.slice(0,120),type:clean(req.body?.type).slice(0,60)||'Other',person:clean(req.body?.person).slice(0,120),contact:clean(req.body?.contact).slice(0,180),date:validIsoDate(clean(req.body?.date))?clean(req.body.date):'',venue:clean(req.body?.venue).slice(0,240),notes:clean(req.body?.notes).slice(0,5000),budget:Math.max(0,Math.min(Number(req.body?.budget)||0,100000000000)),guestCount:Math.max(0,Math.min(parseInt(req.body?.guestCount,10)||0,100000)),selected:Array.isArray(req.body?.selected)?req.body.selected.slice(0,100):[],palette:clean(req.body?.palette).slice(0,80),style:clean(req.body?.style).slice(0,80),status:'Draft',createdAt:now(),updatedAt:now(),customerId:req.user.id,source:'customer-draft',...(clientDraftId?{sourceDraftId:clientDraftId}:{})};
  store.events.push(event);audit(req.user,'event.draft_saved','event',event.id);await persist();res.status(201).json({event});
 });
 app.patch('/api/events/:id/status',auth,permit('events.review'),async(req,res)=>{
@@ -257,6 +257,32 @@ app.patch('/api/events/:id/status',auth,permit('events.review'),async(req,res)=>
 app.get('/api/availability',rateLimit,(req,res)=>{
  const date=clean(req.query.date);if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return res.status(400).json({error:'Provide a date in YYYY-MM-DD format.'});
  const blocked=store.events.filter(e=>e.date===date&&['Confirmed','Awaiting customer confirmation'].includes(e.status)).map(e=>({eventId:e.id,status:e.status}));res.json({date,availability:blocked.length?'needs-business-review':'no-confirmed-booking-recorded',note:'This is not a live availability guarantee. The business must verify venue, staff and stock before confirming.',conflicts:blocked.length});
+});
+// Customer mood boards are account-scoped. Guest boards remain in local storage until sign-in.
+app.get('/api/moodboard',auth,(req,res)=>{
+ const board=(store.moodBoards||[]).find(x=>x.userId===req.user.id);
+ res.json({items:board?.items||[]});
+});
+app.put('/api/moodboard',auth,async(req,res)=>{
+ const incoming=Array.isArray(req.body?.items)?req.body.items:[];
+ if(incoming.length>80)return res.status(400).json({error:'A mood board can contain up to 80 saved ideas.'});
+ const items=[];
+ for(const raw of incoming){
+  if(!raw||typeof raw!=='object')continue;
+  const itemId=clean(raw.id).slice(0,120),title=clean(raw.title).slice(0,160),description=clean(raw.description).slice(0,1200);
+  if(!itemId||!title)continue;
+  let image='';
+  const imageValue=clean(raw.image);
+  if(imageValue.startsWith('/images/'))image=imageValue.slice(0,240);
+  else if(imageValue){try{const url=new URL(imageValue);if(url.protocol==='https:')image=url.toString().slice(0,1000);}catch{}}
+  items.push({id:itemId,kind:clean(raw.kind).slice(0,30)||'inspiration',title,description,type:clean(raw.type).slice(0,60),style:clean(raw.style).slice(0,80),palette:clean(raw.palette).slice(0,80),image,colors:Array.isArray(raw.colors)?raw.colors.filter(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)).slice(0,6):[],savedAt:clean(raw.savedAt).slice(0,40)||now()});
+ }
+ const existing=(store.moodBoards||[]).find(x=>x.userId===req.user.id);
+ if(existing){existing.items=items;existing.updatedAt=now();}
+ else store.moodBoards.push({userId:req.user.id,items,updatedAt:now()});
+ audit(req.user,'moodboard.updated','moodboard',req.user.id);
+ try{await persist();res.json({saved:true,items});}
+ catch(error){console.error('Mood board could not be saved:',error.message);res.status(503).json({error:'Your mood board could not be saved. Please try again.'});}
 });
 app.get('/api/catalogue',(_,res)=>res.json({items:store.catalogue.filter(item=>item.active!==false)}));
 app.post('/api/catalogue',auth,permit('catalogue.manage'),async(req,res)=>{const name=clean(req.body?.name),priceRaw=req.body?.price,price=priceRaw===''||priceRaw===null||priceRaw===undefined?null:Number(priceRaw),imageUrl=normaliseImageUrl(req.body?.imageUrl);if(!name||(price!==null&&(!Number.isFinite(price)||price<0))||imageUrl===null)return res.status(400).json({error:'Provide a name, a valid non-negative price when known, and an HTTPS image URL when supplied.'});const item={id:id(),name:name.slice(0,120),category:clean(req.body.category).slice(0,60),description:clean(req.body.description).slice(0,1000),price,imageUrl,currency:'MWK',active:true,createdAt:now(),updatedAt:now()};store.catalogue.push(item);audit(req.user,'catalogue.created','catalogue',item.id);await persist();res.status(201).json({item});});

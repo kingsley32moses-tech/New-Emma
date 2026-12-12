@@ -14,6 +14,7 @@ const required = [
   'public/images/celebration-fallback.svg',
   'public/images/celebration-hero.png',
   'src/catalogue-board-v36.css',
+  'src/design-refinement-v37.css',
   'CHANGELOG-v35.md',
   'src/color-refresh-v18.css',
   'src/typography-v19.css',
@@ -37,8 +38,8 @@ for (const name of ['vite', '@vitejs/plugin-react', 'react', 'react-dom', 'lucid
 
 const appSource = fs.readFileSync(path.join(root, 'src/main.jsx'), 'utf8');
 const cssImports = appSource.match(/import\s+['"][^'"]+\.css['"]/g) || [];
-if (cssImports.length !== 1 || !appSource.includes("import './design-system-v35.css';")) {
-  console.error('Build preflight failed: expected one consolidated V35 stylesheet import.');
+if (cssImports.length !== 2 || !appSource.includes("import './design-system-v35.css';") || !appSource.includes("import './design-refinement-v37.css';")) {
+  console.error('Build preflight failed: expected the consolidated V35 system and the V37 refinement stylesheet.');
   process.exit(1);
 }
 if (!appSource.includes('emma-guest-drafts') || !appSource.includes('Price to be confirmed')) {
@@ -49,4 +50,4 @@ if (!appSource.includes("hero:'/images/celebration-hero.png'")) {
   console.error('Build preflight failed: the approved homepage hero image is not configured.');
   process.exit(1);
 }
-console.log(`Build preflight passed (Node ${process.versions.node}); V36 catalogue grouping, event board and consolidated design system found.`);
+console.log(`Build preflight passed (Node ${process.versions.node}); V36 catalogue grouping and event board plus V37 design refinement and account-backed mood board found.`);
