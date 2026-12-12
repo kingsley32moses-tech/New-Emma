@@ -12,6 +12,8 @@ const required = [
   'src/design-system-v35.css',
   'src/components/PlanningComponents.jsx',
   'public/images/celebration-fallback.svg',
+  'public/images/celebration-hero.png',
+  'src/catalogue-board-v36.css',
   'CHANGELOG-v35.md',
   'src/color-refresh-v18.css',
   'src/typography-v19.css',
@@ -43,8 +45,8 @@ if (!appSource.includes('emma-guest-drafts') || !appSource.includes('Price to be
   console.error('Build preflight failed: guest draft preservation or honest pricing states are missing.');
   process.exit(1);
 }
-if (appSource.includes("'/images/celebration-hero.png'")) {
-  console.error('Build preflight failed: obsolete generated hero asset is still referenced.');
+if (!appSource.includes("hero:'/images/celebration-hero.png'")) {
+  console.error('Build preflight failed: the approved homepage hero image is not configured.');
   process.exit(1);
 }
-console.log(`Build preflight passed (Node ${process.versions.node}); V35 components and consolidated design system found.`);
+console.log(`Build preflight passed (Node ${process.versions.node}); V36 catalogue grouping, event board and consolidated design system found.`);

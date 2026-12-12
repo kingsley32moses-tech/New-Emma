@@ -1,0 +1,81 @@
+/* V36 — correct mobile event-board layout, real material groupings and a calmer drawer. */
+.studio-layout { grid-template-columns:minmax(0,1fr) 330px; gap:22px; }
+.catalog-area,.selection-panel,.catalogue-group { min-width:0; }
+.catalogue-group { margin:20px 0 27px; }
+.catalogue-group-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:0 0 10px; margin-bottom:13px; border-bottom:1px solid #e7e1d7; }
+.catalogue-group-heading h3 { margin:0; color:#294638; font:500 22px/1.2 'Playfair Display',serif; }
+.catalogue-group-heading span { color:#858b80; font-size:10px; white-space:nowrap; }
+.category-tabs button { display:inline-flex; align-items:center; gap:7px; }
+.category-count { display:inline-grid; place-items:center; min-width:18px; height:18px; padding:0 4px; border-radius:99px; background:#eeeee7; color:#657363; font-size:9px; }
+.category-tabs button.selected .category-count { background:rgba(255,255,255,.18); color:#fff; }
+.catalogue-empty { padding:28px 20px; border:1px dashed #d9ded4; background:#fbfbf7; text-align:center; }
+.catalogue-empty b { display:block; color:#2d4032; font:500 21px 'Playfair Display',serif; }
+.catalogue-empty p { color:#788176; font-size:12px; }
+/* The generic empty-selection > div rule previously forced BOTH child divs to icon size. */
+.empty-selection { display:grid; grid-template-columns:1fr; justify-items:center; align-content:center; gap:12px; width:100%; min-width:0; min-height:190px; padding:24px 20px; margin:17px 0; border:1px dashed #d9ded2; border-radius:12px; background:#faf9f4; text-align:center; }
+.empty-selection>div.empty-selection-icon { width:48px; height:48px; min-width:48px; min-height:48px; margin:0; display:grid; place-items:center; border-radius:10px; background:#edf1e9; color:#71816f; }
+.empty-selection>div.empty-selection-copy { display:block; width:100%; max-width:34ch; height:auto; min-width:0; margin:0; padding:0; background:transparent; color:inherit; }
+.empty-selection-copy b { display:block; margin:0 0 7px; color:#294638; font:500 21px/1.2 'Playfair Display',serif; overflow-wrap:normal; }
+.empty-selection-copy p { margin:0; color:#747d72; font-size:12px; line-height:1.65; overflow-wrap:break-word; }
+.empty-selection-hint { color:#9a9c8d; font-size:9px; letter-spacing:1.4px; }
+.selection-title h3 { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
+.selection-title h3 span { display:inline-grid; place-items:center; min-width:28px; height:28px; border-radius:50%; background:#edf2eb; color:#395440; font:600 11px 'DM Sans',sans-serif; }
+.budget-box { min-width:0; border:1px solid #e8ded4; border-radius:12px; padding:18px; }
+.budget-estimate { display:grid; gap:6px; margin-top:12px; }
+.budget-estimate small { color:#7a8177; font-size:11px; }
+.budget-estimate b { color:#294638; font:500 clamp(22px,2.2vw,30px)/1.2 'Playfair Display',serif; overflow-wrap:anywhere; }
+.budget-explainer { color:#747d72; font-size:11px; line-height:1.65; }
+.budget-field { display:flex; align-items:center; gap:10px; min-width:0; }
+.budget-field input { flex:1; min-width:0; width:100%; }
+.selection-next-step { min-width:0; }
+.selection-next-step>b { display:block; margin:9px 0 5px; color:#294638; font:500 20px/1.25 'Playfair Display',serif; }
+.selection-next-step p { color:#788176; font-size:11px; line-height:1.6; }
+/* Sidebar: keep the drawer distinct from the page and its controls comfortably tappable. */
+.nav-scrim { display:block; position:fixed; inset:0; z-index:19; background:rgba(17,27,20,.56); backdrop-filter:blur(2px); }
+.sidebar { z-index:20; width:300px; padding:22px 17px calc(16px + env(safe-area-inset-bottom,0px)); overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.2) transparent; }
+.side-brand { align-items:center; padding:0 4px 20px; }
+.side-brand .brand { font-size:22px; }
+.side-brand .brand-mark { width:42px; height:42px; }
+.close-nav { display:grid; place-items:center; width:36px; height:36px; border:1px solid rgba(255,255,255,.18); border-radius:50%; background:rgba(255,255,255,.07); color:#f8f4ea; }
+.workspace-label { margin:22px 10px 12px; }
+.side-nav { gap:5px; }
+.side-nav button { min-height:48px; padding:11px 13px; border-radius:8px; font-size:13px; gap:13px; }
+.side-nav button svg { flex:0 0 19px; }
+.side-nav button.active { background:rgba(255,255,255,.13); box-shadow:inset 0 0 0 1px rgba(232,222,199,.2); }
+.side-nav button.active:before { left:0; top:10px; bottom:10px; width:3px; background:#d4b982; border-radius:0 3px 3px 0; }
+.side-bottom { margin-top:24px; }
+.sidebar .help-card { margin:0 0 12px; padding:15px 14px; border-radius:10px; background:#29483d; border-color:rgba(232,222,199,.2); }
+.sidebar .help-card b { display:block; margin:0 0 8px; color:#fff8ed; font:500 20px/1.25 'Playfair Display',serif; }
+.sidebar .help-card p { margin:0 0 9px; color:#e2e9df; font-size:12px; line-height:1.55; }
+.sidebar .help-card button { min-height:38px; color:#f0d5a0; font-size:12px; }
+.side-settings,.admin-entry { min-height:42px; color:#d5ddd4; font-size:12px; }
+.profile-row { gap:10px; padding:14px 4px 0; }
+.profile-row b { font-size:11px; }
+.profile-row small { font-size:9px; }
+@media (max-width:1100px) {
+ .studio-layout { grid-template-columns:minmax(0,1fr) 300px; }
+}
+@media (max-width:800px) {
+ .studio-layout { grid-template-columns:minmax(0,1fr)!important; gap:20px; }
+ .catalog-area { width:100%; }
+ .selection-panel { position:static; width:100%; min-width:0; padding:18px; }
+ .empty-selection { grid-template-columns:1fr; min-height:180px; }
+ .empty-selection-copy { max-width:42ch; }
+ .budget-box { padding:17px; }
+ .selection-next-step .btn { width:100%; min-height:48px; }
+ .sidebar { width:min(340px,88vw); max-width:calc(100vw - 42px); height:100dvh; padding:20px 16px calc(15px + env(safe-area-inset-bottom,0px)); }
+ .side-brand { position:sticky; top:-20px; z-index:2; background:#202a23; padding:0 3px 17px; }
+ .side-nav button { min-height:49px; }
+ .side-bottom { margin-top:22px; }
+ .nav-scrim { inset:0; }
+}
+@media (max-width:520px) {
+ .catalogue-group { margin:17px 0 23px; }
+ .catalogue-group-heading h3 { font-size:20px; }
+ .category-tabs { max-width:100%; }
+ .selection-panel { padding:15px; }
+ .empty-selection { padding:20px 15px; }
+ .empty-selection-copy b { font-size:20px; }
+ .empty-selection-copy p { font-size:11px; }
+ .budget-estimate b { font-size:25px; }
+}
