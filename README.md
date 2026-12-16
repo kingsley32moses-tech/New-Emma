@@ -1,48 +1,46 @@
-# Maison Événement — Event Business Website & Management Workspace
+# Maison Événement — Event Company Website & Private Management Workspace
 
-Maison Événement is a reusable event-business website and management experience. It connects a public customer journey—event discovery, planning requests, inspiration, proposals and conversations—with a private business-owner/team workspace for event operations. It is designed as a practical starting point for event companies that need both a customer-facing website and tools to organise their work.
+Maison Événement is **one event company** offering event planning, styling, décor and coordination for weddings, bridal celebrations, birthdays and corporate occasions. The public website represents Maison Événement itself: its services, approach, styling, customer enquiries and event relationships. It is not a marketplace, directory, multi-company platform or website builder for competing event businesses.
 
-This repository is currently a **single-business deployment**, not a multi-tenant SaaS. Each independent event company must have its own deployment and database. A separate tenant architecture, tenant-level data isolation and company self-registration have not been implemented.
+The private customer and team areas support the same company. Customers can submit and follow their own event requests, review proposals and communicate with the Maison team. The owner and authorised staff use the private Business Studio to manage Maison's enquiries, bookings, catalogue, inventory, quotations, team and operations. These management tools are behind sign-in and are not the public brand proposition.
 
-## Important separation before deployment
+The project uses a single-business deployment and a dedicated database for Maison Événement. Do not create separate company registrations, competitor listings, business profiles or multi-tenant functionality as part of this product direction.
 
-Deploy each business instance as a separate Render service and connect it to a new, empty Supabase PostgreSQL database. Do not point a new business instance at another company's production database. In particular, do not connect this Maison Événement instance to Emma's Decor's existing production database or import its records. This keeps customer accounts, event requests, messages, quotations and other business records separate and untouched. The legacy PostgreSQL table identifiers (`emma_app_state`, `emma_sessions`) are intentionally retained internally to avoid a risky schema rewrite; a fresh database creates these tables empty.
+## Important data separation before deployment
+
+Connect this Maison Événement instance to its own new, empty Supabase PostgreSQL database. Do not point it at Emma's Decor's existing production database or import Emma's records. This keeps the two businesses' customer accounts, event requests, messages, quotations and other records separate. The legacy PostgreSQL table identifiers (`emma_app_state`, `emma_sessions`) are intentionally retained internally to avoid a risky schema rewrite; a fresh database creates these tables empty.
 
 The local browser-storage namespace uses `maison-evenement-*`, so old Emma's Decor browser drafts and sessions are not loaded. Those old keys are not deleted.
 
-## V43 connected event-business experience
+## Company-first public experience
 
-V43 restores the correct product direction: an event-company website with a customer planning experience and a private business workspace. The original V42 event-led homepage sections, event discovery, services, inspiration, event enquiry flow and customer workspace remain. V43 adds a responsive interactive explanation of the customer and event-team experiences, and clarifies the business-owner sign-in path. The new V43 layer is additive; it does not replace the existing event workflows. See `CHANGELOG-v43.md` and `TESTING-V43.md`.
+The public homepage is designed to introduce Maison Événement as one event company. Its navigation focuses on the company's services, styling direction, story, planning process and contact. Event categories such as weddings, birthdays, bridal celebrations and corporate events are occasions Maison serves—not separate businesses or marketplace categories.
 
-## V42 experience redesign
-
-V42 replaces the earlier split-screen public hero with an immersive editorial homepage and clearer planning call to action. The customer workspace navigation is grouped into Planning, Inspiration and Communication. The Business Studio now presents a separate role-aware sidebar grouped into Operations, Resources and Business; existing admin tab names and permission gates remain in use. The V42 styles are isolated in `src/maison-experience-v42.css`.
-
-V42 does not change the API routes, database schema, authentication model or saved customer records. Review `CHANGELOG-v42.md` and `TESTING-V42.md` for the change scope and validation boundary.
+The customer planning and private team workspace remain connected behind sign-in. The public website should lead customers towards Maison's own services and enquiry process, not towards competing providers. See `CHANGELOG-v44.2.md` and `TESTING-V44.2.md` for the latest correction to the public identity and homepage.
 
 ## 1. Create a fresh Supabase database
 
-1. Create a new Supabase project for this event-business instance.
+1. Create a new Supabase project for this Maison Événement instance.
 2. Open **Connect** and copy the PostgreSQL **Session pooler** connection string suitable for Render.
 3. Keep the database password private. Never place credentials in source files, GitHub, screenshots or chat.
 4. Do not import the old Emma's Decor database or its JSONB state into this event-business database.
 
 The API creates its required tables on startup. `server/schema.sql` contains the equivalent SQL for manual setup.
 
-## 2. Create a new Render service
+## 2. Configure the Maison Événement Render service
 
-Create a new Render Web Service from this repository/ZIP and use the included `render.yaml` settings. The included service name is `maison-evenement-showcase`; use a separate service name for each independently deployed company.
+Deploy this project as the Maison Événement event-company website using the included `render.yaml` settings. The Render service name is a technical deployment identifier; it does not mean that the public website is a multi-business platform.
 
 Set these environment values in Render:
 
 - `NODE_ENV=production`
 - `DATABASE_URL` = the new Maison Événement Supabase Session Pooler connection string
-- `ADMIN_EMAIL` = the event-business owner's login email
+- `ADMIN_EMAIL` = the Maison Événement owner's login email
 - `ADMIN_PASSWORD` = a unique secret of at least 16 characters
-- `ADMIN_NAME` = the name used for the event-business owner account
+- `ADMIN_NAME` = the name used for the Maison Événement owner account
 - `PG_POOL_SIZE=5`
 - `SESSION_TTL_DAYS=30`
-- `APP_URL` = the canonical HTTPS URL of this event-business instance
+- `APP_URL` = the canonical HTTPS URL of this Maison Événement instance
 - `RESEND_API_KEY` and `EMAIL_FROM` only after a sender domain has been verified with Resend
 
 Payment provider variables are intentionally not required. The current payment panel reports configuration readiness only; it does not collect money.
@@ -66,7 +64,7 @@ The existing application architecture and workflows remain in place: customer re
 - Password recovery requires correctly configured Resend credentials and a verified sender domain.
 - Quotations are proposals; accepting one is not a signed contract, confirmed booking or proof of payment.
 - PayChangu and PayPal are not active checkout integrations. No payment capture, webhook verification, reconciliation or refund workflow is claimed as complete.
-- Sample photographs and preview UI are illustrative. Replace them with approved company branding, service information and images before using the deployment as a live event-business website.
+- Sample photographs and preview UI are illustrative. Replace illustrative photographs with approved Maison Événement event photography and confirm the final service descriptions, packages and contact details before using the deployment as the live company website.
 
 ## 6. Release checks
 

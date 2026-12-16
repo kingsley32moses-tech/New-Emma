@@ -53,4 +53,4 @@ if (!appSource.includes('hero:') || !appSource.includes('hero-v42')) {
   console.error('Build preflight failed: the approved homepage hero image or V42 editorial hero is not configured.');
   process.exit(1);
 }
-console.log(`Build preflight passed (Node ${process.versions.node}); stable layout foundation, V39 operations, V41/V42 foundations and V43 connected-workspace and V44 identity/design layers found.`);
+console.log(`Build preflight passed (Node ${process.versions.node}); stable layout foundation, V39 operations, V41/V42 foundations and V43 customer/business foundation and V44 company-first identity/design layers found.`);
