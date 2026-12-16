@@ -1284,7 +1284,7 @@ textarea:focus-visible, select:focus-visible, summary:focus-visible {
 }
 
 /* Landing hero: the new locally bundled celebration image is an intentional mood image,
-   not a claim that this is a completed Emma's Decor project. */
+   not a claim that this is a completed client commission. */
 .hero {
   min-height: 720px;
   height: min(820px, 94vh);

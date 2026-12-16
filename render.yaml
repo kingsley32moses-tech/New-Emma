@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: emmas-decor-mw
+    name: maison-evenement-showcase
     runtime: node
     plan: 0.5c-512mb
     region: singapore
@@ -24,3 +24,17 @@ services:
         value: "5"
       - key: SESSION_TTL_DAYS
         value: "30"
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: PAYCHANGU_PUBLIC_KEY
+        sync: false
+      - key: PAYCHANGU_SECRET_KEY
+        sync: false
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_CLIENT_SECRET
+        sync: false

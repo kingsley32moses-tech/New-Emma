@@ -38,11 +38,11 @@ for (const name of ['vite', '@vitejs/plugin-react', 'react', 'react-dom', 'lucid
 
 const appSource = fs.readFileSync(path.join(root, 'src/main.jsx'), 'utf8');
 const cssImports = appSource.match(/import\s+['"][^'"]+\.css['"]/g) || [];
-if (cssImports.length !== 2 || !appSource.includes("import './design-system-v35.css';") || !appSource.includes("import './design-refinement-v37.css';")) {
-  console.error('Build preflight failed: expected the consolidated V35 system and the V37 refinement stylesheet.');
+if (cssImports.length !== 4 || !appSource.includes("import './design-system-v35.css';") || !appSource.includes("import './design-refinement-v37.css';") || !appSource.includes("import './pwds-operations-v39.css';") || !appSource.includes("import './maison-brand-v40.css';")) {
+  console.error('Build preflight failed: expected the consolidated V35 system, V37 refinement and V39 operations stylesheets.');
   process.exit(1);
 }
-if (!appSource.includes('emma-guest-drafts') || !appSource.includes('Price to be confirmed')) {
+if (!appSource.includes('maison-evenement-guest-drafts') || !appSource.includes('Price to be confirmed')) {
   console.error('Build preflight failed: guest draft preservation or honest pricing states are missing.');
   process.exit(1);
 }
@@ -50,4 +50,4 @@ if (!appSource.includes("hero:'/images/celebration-hero.png'")) {
   console.error('Build preflight failed: the approved homepage hero image is not configured.');
   process.exit(1);
 }
-console.log(`Build preflight passed (Node ${process.versions.node}); V36 catalogue grouping and event board plus V37 design refinement and account-backed mood board found.`);
+console.log(`Build preflight passed (Node ${process.versions.node}); V36 catalogue grouping, V37 refinement, V39 operations and V40 Maison brand stylesheet found.`);

@@ -1,0 +1,16 @@
+/* PWDS V39: operational interfaces for analytics, recovery, quotations and payment readiness. */
+.quote-line-editor{display:grid;gap:12px;margin:16px 0}
+.quote-line-edit{border:1px solid var(--line,#e7e4da);background:#fffefa;border-radius:10px;padding:15px}
+.quote-line-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--forest-950,#29382d);font-size:12px}
+.quote-line-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid #eeece5;color:#6d756b;font-size:11px}
+.quote-line-total b{color:var(--forest-950,#29382d);font-size:13px}
+.customer-quote-lines{display:grid;gap:2px;margin:12px 0;max-width:620px}
+.customer-quote-lines .report-row{padding:8px 0;font-size:12px}
+.analytics-summary{margin-top:18px}
+.analytics-summary .stats-grid{margin:16px 0}
+.admin-tabs{overflow-x:auto;scrollbar-width:thin}
+.admin-tabs button{white-space:nowrap}
+.auth-form-wrap .subtle-btn{justify-self:start;margin-top:12px}
+@media(max-width:600px){.quote-line-edit{padding:12px}.quote-line-edit .form-grid{grid-template-columns:1fr 1fr}.quote-line-edit .form-grid .wide{grid-column:1/-1}.analytics-summary .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.customer-quote-lines .report-row{align-items:flex-start;gap:12px}}
+
+.analytics-privacy-note{display:block;margin-top:6px;max-width:420px;font-size:10px;line-height:1.5;color:rgba(255,255,255,.62)}

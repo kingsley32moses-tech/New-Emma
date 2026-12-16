@@ -1,7 +1,7 @@
 {
-  "name": "emmas-decor-mw",
+  "name": "maison-evenement-showcase",
   "private": true,
-  "version": "1.21.0",
+  "version": "1.22.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -11,7 +11,8 @@
     "migrate:json-to-postgres": "node server/migrate-json-to-postgres.js",
     "start": "node server/index.js",
     "migrate:postgres-to-supabase": "node server/migrate-postgres-to-supabase.js",
-    "prebuild": "node scripts/prebuild-check.mjs"
+    "prebuild": "node scripts/prebuild-check.mjs",
+    "pwds:check": "node scripts/pwds-check.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "4.3.4",

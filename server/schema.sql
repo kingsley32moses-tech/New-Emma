@@ -1,4 +1,4 @@
--- Emma's Decor MW application state store.
+-- Maison Événement application state store. Legacy table names are retained for compatibility.
 -- The JSONB payload preserves the current application's data model while moving
 -- durable storage to PostgreSQL. A later normalized migration can split entities
 -- into dedicated tables without losing the existing records.

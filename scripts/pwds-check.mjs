@@ -1,0 +1,59 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const required = [
+  'PWDS-STANDARD.md',
+  'PWDS-AUDIT-V37.md',
+  'CHANGELOG-v38.md',
+  'CHANGELOG-v39.md',
+  'PWDS-OPERATIONS-V39.md',
+  'src/pwds-operations-v39.css',
+  'TESTING-V39.md',
+  'PWDS-AUDIT-V39.md',
+  'TESTING-V38.md',
+  'src/main.jsx',
+  'src/design-refinement-v37.css',
+  'server/index.js'
+];
+const missing = required.filter(file => !fs.existsSync(path.join(root, file)));
+if (missing.length) {
+  console.error('PWDS check failed; required files are missing:', missing.join(', '));
+  process.exit(1);
+}
+const app = fs.readFileSync(path.join(root, 'src/main.jsx'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'src/design-refinement-v37.css'), 'utf8');
+const server = fs.readFileSync(path.join(root, 'server/index.js'), 'utf8');
+const standard = fs.readFileSync(path.join(root, 'PWDS-STANDARD.md'), 'utf8');
+const operations = fs.readFileSync(path.join(root, 'PWDS-OPERATIONS-V39.md'), 'utf8');
+const checks = [
+  ['Reports workspace uses saved event records', app.includes("events.filter(e=>e.status!=='Draft').length")],
+  ['Reports workspace uses saved quotation records', app.includes("quotes.filter(q=>['Sent','Accepted','Declined'].includes(q.status)).length")],
+  ['Proposal values are explicitly distinguished from revenue', app.includes('This is quoted value, not collected revenue.')],
+  ['Quote reports are permission-gated', app.includes('const canViewQuoteReports=auth?.user?.role===\'admin\'||auth?.user?.permissions?.some(p=>[\'*\',\'quotes.read\',\'quotes.manage\'].includes(p))')],
+  ['Analytics start date and unmeasured financial data are disclosed', app.includes('Historical visits are unavailable; abandoned enquiries, actual payments, expenses and profit are not currently measured.')],
+  ['Responsive reporting styles exist', css.includes('.reports-grid') && css.includes('@media(max-width:720px)')],
+  ['Existing authenticated reporting endpoint remains', server.includes("app.get('/api/admin/summary',auth,permit('reports.read')")],
+  ['PWDS defines all five delivery gates', ['Business discovery','Experience and design','Development and integration','Quality assurance','Business readiness and handover'].every(x => standard.includes(x))],
+  ['PWDS forbids invented business performance claims', standard.includes('Never invent customer reviews, portfolio projects, sales, visitor counts, conversion rates')],
+  ['Anonymous session analytics endpoint exists', server.includes("app.post('/api/analytics/track'") && server.includes("app.get('/api/admin/analytics'")],
+  ['Analytics stores no direct contact fields', !server.includes('req.body.email') && !server.includes('req.body.phone')],
+  ['Password reset tokens are hashed and time-limited', server.includes("crypto.createHash('sha256').update(token).digest('hex')") && server.includes('30*60*1000')],
+  ['Password recovery revokes existing sessions', server.includes('await revokeUserSessions(user.id)')],
+  ['Owner password remains deployment-managed', server.includes("if(user&&user.role!=='admin')") && operations.includes('business-owner account remains controlled by the')],
+  ['Multi-line quote validation and totals exist', server.includes('req.body.lines') && server.includes('const total=lines.reduce')],
+  ['Expired quotes cannot be accepted or newly sent', server.includes('This proposal has expired.') && server.includes('Update its validity date by preparing a new proposal.')],
+  ['Payment providers are clearly not live by default', server.includes('live:false') && server.includes('No provider checkout')],
+  ['Deployment instructions document required secrets', operations.includes('RESEND_API_KEY') && operations.includes('PAYCHANGU_SECRET_KEY') && operations.includes('PAYPAL_CLIENT_SECRET')],
+  ['Maison Événement identity is present in customer-facing app', app.includes('Maison Événement') && app.includes('EVENT DESIGN · PLANNING · EXPERIENCES')],
+  ['Former brand is absent from customer-facing app and shared chat component', !/emma.?s decor/i.test(app) && !/emma.?s decor/i.test(fs.readFileSync(path.join(root, 'src/components/PlanningComponents.jsx'), 'utf8'))],
+  ['Independent showcase uses a separate browser-storage namespace', app.includes('maison-evenement-guest-drafts') && app.includes('maison-evenement-auth')],
+  ['V40 identity stylesheet is imported after legacy styles', app.includes("import './maison-brand-v40.css';")],
+  ['New Render service is named for the independent showcase', fs.readFileSync(path.join(root, 'render.yaml'), 'utf8').includes('name: maison-evenement-showcase')],
+  ['Deployment guide requires a fresh database and prohibits former customer data reuse', fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('new, empty Supabase PostgreSQL database') && fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('Do not copy real customer data')]
+];
+const failed = checks.filter(([, ok]) => !ok);
+for (const [label, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} ${label}`);
+if (failed.length) process.exit(1);
+console.log(`PWDS source checks passed (${checks.length} checks). This is not a production build or live integration test.`);
