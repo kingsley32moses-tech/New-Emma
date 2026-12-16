@@ -46,12 +46,12 @@ const checks = [
   ['Expired quotes cannot be accepted or newly sent', server.includes('This proposal has expired.') && server.includes('Update its validity date by preparing a new proposal.')],
   ['Payment providers are clearly not live by default', server.includes('live:false') && server.includes('No provider checkout')],
   ['Deployment instructions document required secrets', operations.includes('RESEND_API_KEY') && operations.includes('PAYCHANGU_SECRET_KEY') && operations.includes('PAYPAL_CLIENT_SECRET')],
-  ['Maison Événement identity is present in customer-facing app', app.includes('Maison Événement') && app.includes('EVENT DESIGN · PLANNING · EXPERIENCES')],
+  ['Maison Événement identity is present in customer-facing app', app.includes('aria-label="Maison Événement"') && app.includes('EVENT BUSINESS PLATFORM')],
   ['Former brand is absent from customer-facing app and shared chat component', !/emma.?s decor/i.test(app) && !/emma.?s decor/i.test(fs.readFileSync(path.join(root, 'src/components/PlanningComponents.jsx'), 'utf8'))],
   ['Independent showcase uses a separate browser-storage namespace', app.includes('maison-evenement-guest-drafts') && app.includes('maison-evenement-auth')],
   ['V41 foundation and V42 experience system are imported after stable layout and operations styles', app.includes("import './maison-experience-v41.css';") && app.includes("import './maison-experience-v42.css';") && app.includes("import './maison-experience-v43.css';") && app.indexOf("import './maison-experience-v42.css';") > app.indexOf("import './pwds-operations-v39.css';") && app.indexOf("import './maison-experience-v43.css';") > app.indexOf("import './maison-experience-v42.css';")],
   ['V41 removes the accumulated V37 refinement override from the active import chain', !app.includes("import './design-refinement-v37.css';")],
-  ['V42 immersive event homepage is retained with the V43 connected-event message', app.includes('hero-v42') && app.includes('Beautiful events.') && app.includes('Start planning')],
+  ['V42 immersive event homepage is retained with the V43 connected-event message', app.includes('hero-v42') && app.includes('One platform.') && app.includes('Explore the experience')],
   ['V43 presents customer planning and event-business management as two connected experiences', app.includes('ONE PLATFORM · TWO CONNECTED EXPERIENCES') && app.includes('Customer experience') && app.includes('Event business workspace')],
   ['V43 business preview describes existing requests, calendar, catalogue, inventory, quotations, team and reports', ['Review customer requests','CalendarDays','Catalogue','Inventory','itemised proposals','team members','business activity'].every(x => app.includes(x))],
   ['V43 owner sign-in reuses existing role-aware authentication', app.includes("openAccount('login')") && app.includes('Business owner / team sign in') && app.includes('canOpenAdminTab')],
@@ -61,7 +61,12 @@ const checks = [
   ['V42 customer and operations navigation are separate and preserve role-gated permissions', app.includes("nav.filter(([name])=>['Overview','Create event','My events','Quotes','Calendar']") && app.includes('adminNavGroups') && app.includes('canOpenAdminTab') && app.includes("setAdminTab(name)") && app.includes("go('Admin')")],
   ['V42 responsive layouts and reduced-motion support are present', fs.readFileSync(path.join(root, 'src/maison-experience-v42.css'), 'utf8').includes('@media(max-width:760px)') && fs.readFileSync(path.join(root, 'src/maison-experience-v42.css'), 'utf8').includes('prefers-reduced-motion:reduce')],
   ['New Render service is named for the independent showcase', fs.readFileSync(path.join(root, 'render.yaml'), 'utf8').includes('name: maison-evenement-showcase')],
-  ['Deployment guide requires a fresh database and prohibits former customer data reuse', fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('new, empty Supabase PostgreSQL database') && fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('Do not copy real customer data')]
+  ['Deployment guide requires a fresh database and prohibits former customer data reuse', fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('new, empty Supabase PostgreSQL database') && fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('Do not copy real customer data')],
+  ['V44 public identity positions Maison as an event-business platform, not a decorator', app.includes('EVENT BUSINESS PLATFORM') && app.includes('One platform.') && app.includes('event businesses')],
+  ['V44 replaces decorator service cards with platform capabilities', app.includes('Customer planning') && app.includes('Bookings & schedules') && app.includes('Catalogue & resources') && app.includes('Team & communication')],
+  ['V44 responsive design layer is active', app.includes("import './maison-experience-v44.css';") && fs.readFileSync(path.join(root, 'src/maison-experience-v44.css'), 'utf8').includes('@media(max-width:700px)')],
+  ['V44 process section explains platform workflow with accessible light surfaces', app.includes('Capture the request') && app.includes('Coordinate the work') && fs.readFileSync(path.join(root, 'src/maison-experience-v44.css'), 'utf8').includes('.process-section.v44-process{')],
+  ['V44 homepage hero uses neutral event imagery rather than the original floral hero', app.includes('photo-1505373877841-8d25f7d46678') && app.includes('professionally arranged event venue')]
 ];
 const failed = checks.filter(([, ok]) => !ok);
 for (const [label, ok] of checks) console.log(`${ok ? 'PASS' : 'FAIL'} ${label}`);

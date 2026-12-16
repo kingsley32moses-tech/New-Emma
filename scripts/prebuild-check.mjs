@@ -17,6 +17,7 @@ const required = [
   'src/maison-experience-v41.css',
   'src/maison-experience-v42.css',
   'src/maison-experience-v43.css',
+  'src/maison-experience-v44.css',
   'CHANGELOG-v35.md',
   'src/color-refresh-v18.css',
   'src/typography-v19.css',
@@ -40,7 +41,7 @@ for (const name of ['vite', '@vitejs/plugin-react', 'react', 'react-dom', 'lucid
 
 const appSource = fs.readFileSync(path.join(root, 'src/main.jsx'), 'utf8');
 const cssImports = appSource.match(/import\s+['"][^'"]+\.css['"]/g) || [];
-if (cssImports.length !== 5 || !appSource.includes("import './design-system-v35.css';") || !appSource.includes("import './pwds-operations-v39.css';") || !appSource.includes("import './maison-experience-v41.css';") || !appSource.includes("import './maison-experience-v42.css';") || !appSource.includes("import './maison-experience-v43.css';")) {
+if (cssImports.length !== 6 || !appSource.includes("import './design-system-v35.css';") || !appSource.includes("import './pwds-operations-v39.css';") || !appSource.includes("import './maison-experience-v41.css';") || !appSource.includes("import './maison-experience-v42.css';") || !appSource.includes("import './maison-experience-v43.css';") || !appSource.includes("import './maison-experience-v44.css';")) {
   console.error('Build preflight failed: expected the stable layout foundation, V39 operations, V41 foundation, V42 experience system and V43 connected-workspace layer.');
   process.exit(1);
 }
@@ -48,8 +49,8 @@ if (!appSource.includes('maison-evenement-guest-drafts') || !appSource.includes(
   console.error('Build preflight failed: guest draft preservation or honest pricing states are missing.');
   process.exit(1);
 }
-if (!appSource.includes("hero:'/images/celebration-hero.png'") || !appSource.includes('hero-v42')) {
+if (!appSource.includes('hero:') || !appSource.includes('hero-v42')) {
   console.error('Build preflight failed: the approved homepage hero image or V42 editorial hero is not configured.');
   process.exit(1);
 }
-console.log(`Build preflight passed (Node ${process.versions.node}); stable layout foundation, V39 operations, V41/V42 foundations and V43 connected-workspace layer found.`);
+console.log(`Build preflight passed (Node ${process.versions.node}); stable layout foundation, V39 operations, V41/V42 foundations and V43 connected-workspace and V44 identity/design layers found.`);
