@@ -47,3 +47,9 @@
 @media(max-width:900px){.v43-connected-section{padding-inline:28px}.v43-connected-heading{gap:25px}.v43-connected-panel{grid-template-columns:1fr 1fr;gap:26px;padding:25px}}
 @media(max-width:700px){.v43-connected-section{padding:70px 20px}.v43-connected-heading{grid-template-columns:1fr;gap:13px;margin-bottom:25px}.v43-connected-heading h2{font-size:42px}.v43-connected-heading>p{font-size:12px}.v43-audience-switch{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4px}.v43-audience-switch button{padding:0 8px;min-height:46px;font-size:9px;gap:6px}.v43-audience-switch button svg{width:14px;height:14px}.v43-connected-panel{grid-template-columns:1fr;gap:27px;padding:21px 17px}.v43-connected-copy h3{font-size:31px}.v43-connected-copy>p{font-size:11px}.v43-connected-copy li{font-size:10px}.v43-preview-card{padding:15px 13px 12px}.v43-preview-welcome,.v43-business-preview-title{padding:20px 15px}.v43-business-stat-grid>div{min-height:85px;padding:10px}}
 @media(prefers-reduced-motion:reduce){.v43-connected-panel{animation:none!important}.v43-audience-switch button{transition:none!important}}
+
+
+/* V44 customer cancellation request */
+.event-cancellation-action{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 1.1rem;margin:1rem 0;border:1px solid rgba(140,103,83,.22);border-radius:14px;background:rgba(247,242,235,.62)}
+.event-cancellation-action .form-note{margin:0;max-width:38rem}
+@media(max-width:640px){.event-cancellation-action{align-items:stretch}.event-cancellation-action .btn{width:100%}}

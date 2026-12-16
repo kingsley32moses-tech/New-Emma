@@ -282,6 +282,18 @@ app.post('/api/auth/logout',auth,async(req,res)=>{const token=(req.headers.autho
 
 app.get('/api/admin/events',auth,permit('events.read.all'),(req,res)=>res.json({events:store.events.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt))}));
 app.get('/api/events',auth,(req,res)=>{const rows=req.user.role==='admin'||req.user.permissions?.includes('events.read.all')?store.events:store.events.filter(e=>e.customerId===req.user.id);res.json({events:rows});});
+// Customers can request cancellation without silently deleting the event history.
+app.patch('/api/events/:id/cancellation',auth,async(req,res)=>{
+ const event=store.events.find(e=>e.id===req.params.id);
+ if(!event)return res.status(404).json({error:'Event not found.'});
+ if(event.customerId!==req.user.id)return res.status(403).json({error:'You can only request changes to your own event.'});
+ if(event.status==='Cancellation requested')return res.status(409).json({error:'A cancellation request is already waiting for the team.'});
+ if(!['Submitted','Under review','Quote prepared','Awaiting customer confirmation','Confirmed'].includes(event.status))return res.status(409).json({error:'This event can no longer be cancelled through the customer workspace. Please contact the business team.'});
+ event.status='Cancellation requested';event.updatedAt=now();
+ store.notifications.push({id:id(),userId:req.user.id,eventId:event.id,title:'Cancellation request received',body:`Your request to cancel ${event.name} has been sent to the team. The event is not cancelled until the team confirms it.`,createdAt:now(),read:false},{id:id(),userId:null,eventId:event.id,title:'Customer requested cancellation',body:`The customer has requested cancellation of ${event.name}. Please review and confirm the outcome.`,createdAt:now(),read:false});
+ audit(req.user,'event.cancellation_requested','event',event.id);
+ await persist();res.json({event,message:'Your cancellation request has been sent. The team must confirm the cancellation.'});
+});
 app.post('/api/events/drafts',auth,async(req,res)=>{
  const clientDraftId=clean(req.body?.clientDraftId).slice(0,120);
  if(clientDraftId){const existing=store.events.find(e=>e.customerId===req.user.id&&e.sourceDraftId===clientDraftId);if(existing)return res.json({event:existing,reused:true});}
@@ -290,12 +302,12 @@ app.post('/api/events/drafts',auth,async(req,res)=>{
  store.events.push(event);audit(req.user,'event.draft_saved','event',event.id);await persist();res.status(201).json({event});
 });
 app.patch('/api/events/:id/status',auth,permit('events.review'),async(req,res)=>{
- const allowed=['Under review','Quote prepared','Awaiting customer confirmation','Confirmed','Completed','Declined'];const status=clean(req.body?.status);if(!allowed.includes(status))return res.status(400).json({error:'Unsupported event status.'});
- const event=store.events.find(e=>e.id===req.params.id);if(!event)return res.status(404).json({error:'Event not found.'});event.status=status;event.updatedAt=now();audit(req.user,'event.status_changed','event',event.id);store.notifications.push({id:id(),userId:event.customerId,eventId:event.id,title:'Event status updated',body:`Your event is now marked: ${status}.`,createdAt:now(),read:false});await persist();res.json({event});
+ const allowed=['Under review','Quote prepared','Awaiting customer confirmation','Confirmed','Completed','Declined','Cancelled'];const status=clean(req.body?.status);if(!allowed.includes(status))return res.status(400).json({error:'Unsupported event status.'});
+ const event=store.events.find(e=>e.id===req.params.id);if(!event)return res.status(404).json({error:'Event not found.'});if(status==='Cancelled'&&event.status!=='Cancellation requested')return res.status(409).json({error:'A customer cancellation request must be received before this event can be marked cancelled.'});event.status=status;event.updatedAt=now();audit(req.user,'event.status_changed','event',event.id);store.notifications.push({id:id(),userId:event.customerId,eventId:event.id,title:'Event status updated',body:`Your event is now marked: ${status}.`,createdAt:now(),read:false});await persist();res.json({event});
 });
 app.get('/api/availability',rateLimit,(req,res)=>{
  const date=clean(req.query.date);if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return res.status(400).json({error:'Provide a date in YYYY-MM-DD format.'});
- const blocked=store.events.filter(e=>e.date===date&&['Confirmed','Awaiting customer confirmation'].includes(e.status)).map(e=>({eventId:e.id,status:e.status}));res.json({date,availability:blocked.length?'needs-business-review':'no-confirmed-booking-recorded',note:'This is not a live availability guarantee. The business must verify venue, staff and stock before confirming.',conflicts:blocked.length});
+ const blocked=store.events.filter(e=>e.date===date&&['Confirmed','Awaiting customer confirmation','Cancellation requested'].includes(e.status)).map(e=>({eventId:e.id,status:e.status}));res.json({date,availability:blocked.length?'needs-business-review':'no-confirmed-booking-recorded',note:'This is not a live availability guarantee. The business must verify venue, staff and stock before confirming.',conflicts:blocked.length});
 });
 // Customer mood boards are account-scoped. Guest boards remain in local storage until sign-in.
 app.get('/api/moodboard',auth,(req,res)=>{
