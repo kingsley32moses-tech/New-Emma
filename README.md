@@ -40,7 +40,8 @@ Set these environment values in Render:
 - `ADMIN_NAME` = the name used for the Maison Événement owner account
 - `PG_POOL_SIZE=5`
 - `SESSION_TTL_DAYS=30`
-- `APP_URL` = the canonical HTTPS URL of this Maison Événement instance
+- `APP_URL` = the canonical HTTPS URL of this Maison Événement instance (also used to allow same-origin API requests on a custom domain)
+- `ALLOWED_ORIGINS` = optional comma-separated HTTPS origins for any separately hosted approved frontend; leave blank for a same-origin Render deployment
 - `RESEND_API_KEY` and `EMAIL_FROM` only after a sender domain has been verified with Resend
 
 Payment provider variables are intentionally not required. The current payment panel reports configuration readiness only; it does not collect money.
@@ -52,7 +53,7 @@ Payment provider variables are intentionally not required. The current payment p
 3. Configure a local `.env` file (never commit it).
 4. Run `npm run server` for the API and `npm run dev` for Vite in separate terminals.
 
-Production refuses to start without `DATABASE_URL`; local development can use the JSON fallback.
+Production refuses to start without `DATABASE_URL`, a valid owner email, an owner password of at least 16 characters, and a canonical HTTPS `APP_URL`; local development can use the JSON fallback.
 
 ## 4. Existing functionality retained
 
@@ -77,6 +78,8 @@ npm run pwds:check
 node --check server/index.js
 ```
 
+The repository currently does not include a generated `package-lock.json`; dependency resolution is therefore not yet fully reproducible. Generate and commit the lockfile from a trusted networked Node 22 / npm 10 environment before the production release. The CI workflow intentionally does not enable npm cache until that lockfile exists.
+
 Then test in a browser: public navigation, mobile drawer, event planner, guest draft persistence, registration, login, password reset, customer event ownership, quotes, messages, notifications, catalogue, inventory, team permission boundaries and analytics. Test the new empty database before adding business data. Check Android Chrome, tablet and desktop. The included source-level checks do not replace these live tests.
 
 ## Data protection and deployment rules
@@ -92,3 +95,12 @@ Then test in a browser: public navigation, mobile drawer, event planner, guest d
 V41 replaces the accumulated V37 public refinement override with a consolidated Maison Événement experience stylesheet layered over the stable V35 layout foundation and V39 operational styles. The public website now uses an editorial split hero, stronger story-led page hierarchy, more deliberate service and inspiration layouts, and a clearer three-stage planning process. Customer and management workspaces use the same token system for typography, surfaces, controls, cards and navigation.
 
 See `CHANGELOG-v41.md` and `TESTING-V41.md` for the scope and honest validation record. The Vite production build and live/browser/device tests remain unverified because dependency installation timed out in the preparation environment. This release is a design and source refinement, not production approval. Continue to use an isolated staging deployment and a new empty database as specified above.
+
+
+## V50 launch hardening
+
+- Production startup now fails closed if the owner account credentials or canonical HTTPS `APP_URL` are missing.
+- The canonical `APP_URL` and Render service URL are accepted as same-origin API origins; explicitly approved additional frontend origins can be listed in `ALLOWED_ORIGINS`.
+- PostgreSQL idle-client errors are logged rather than becoming unhandled pool events.
+- The GitHub Actions workflow no longer requests npm dependency caching without a lockfile.
+- See `LAUNCH-CHECKLIST-V50.md` for the remaining human, provider and live-environment release gates.

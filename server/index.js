@@ -47,6 +47,7 @@ const pgPool = DATABASE_URL ? new pg.Pool({
   ssl: process.env.PGSSL === 'disable' ? false : (process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : undefined),
   max: Number(process.env.PG_POOL_SIZE || 5), idleTimeoutMillis: 30000, connectionTimeoutMillis: 10000
 }) : null;
+if (pgPool) pgPool.on('error', error => console.error('PostgreSQL idle client error:', error.message));
 const configuredSessionTtl = Number(process.env.SESSION_TTL_DAYS || 30);
 const SESSION_TTL_DAYS = Number.isFinite(configuredSessionTtl) ? Math.min(90, Math.max(1, configuredSessionTtl)) : 30;
 const TOKEN_TTL_MS = SESSION_TTL_DAYS * 24 * 60 * 60 * 1000;
@@ -56,8 +57,10 @@ const rateBuckets = new Map();
 app.disable('x-powered-by');
 // Render terminates TLS at its proxy; trust its forwarded client address for rate limiting.
 if (process.env.RENDER) app.set('trust proxy', 1);
-const allowedOrigins=(process.env.ALLOWED_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean);
-app.use(cors({origin:(origin,cb)=>{const sameRenderOrigin=!!process.env.RENDER_EXTERNAL_URL&&origin===process.env.RENDER_EXTERNAL_URL;if(!origin||sameRenderOrigin||allowedOrigins.includes(origin)||(!allowedOrigins.length&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)))return cb(null,true);return cb(new Error('Origin not allowed'));}}));
+const configuredOrigins=(process.env.ALLOWED_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean);
+const appOrigin=(()=>{try{return process.env.APP_URL?new URL(process.env.APP_URL).origin:'';}catch{return '';}})();
+const allowedOrigins=new Set([...configuredOrigins,appOrigin,process.env.RENDER_EXTERNAL_URL].filter(Boolean));
+app.use(cors({origin:(origin,cb)=>{const localDevelopment=!allowedOrigins.size&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin||'');if(!origin||allowedOrigins.has(origin)||localDevelopment)return cb(null,true);return cb(new Error('Origin not allowed'));}}));
 app.use(express.json({ limit: '1mb' }));
 app.use((req,res,next)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('X-Frame-Options','SAMEORIGIN');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');next();});
 
@@ -111,8 +114,15 @@ async function initialise(){
   const adminPassword = process.env.ADMIN_PASSWORD || '';
   const configuredAdminName = clean(process.env.ADMIN_NAME).slice(0, 100);
   const adminName = configuredAdminName || 'Business Owner';
-  if(process.env.NODE_ENV === 'production' && adminEmail && adminPassword.length < 16) throw new Error('ADMIN_PASSWORD must be at least 16 characters in production.');
+  if(process.env.NODE_ENV === 'production' && !adminEmail) throw new Error('ADMIN_EMAIL is required in production; configure the business owner account before launch.');
+  if(process.env.NODE_ENV === 'production' && !adminPassword) throw new Error('ADMIN_PASSWORD is required in production; configure a unique owner password before launch.');
+  if(process.env.NODE_ENV === 'production' && adminPassword.length < 16) throw new Error('ADMIN_PASSWORD must be at least 16 characters in production.');
   if(adminEmail && !/^\S+@\S+\.\S+$/.test(adminEmail)) throw new Error('ADMIN_EMAIL must be a valid email address.');
+  if(process.env.NODE_ENV === 'production') {
+    let publicUrl;
+    try { publicUrl = new URL(process.env.APP_URL || ''); } catch { throw new Error('APP_URL must be set to the canonical public HTTPS website URL in production.'); }
+    if (publicUrl.protocol !== 'https:') throw new Error('APP_URL must use HTTPS in production.');
+  }
   if(adminEmail && adminPassword){
     const ownerMatches = store.users.filter(user => String(user.email || '').toLowerCase() === adminEmail);
     if(ownerMatches.length > 1) throw new Error('Multiple accounts use ADMIN_EMAIL. Resolve the duplicate email records before starting the service; no account was promoted.');
@@ -140,8 +150,6 @@ async function initialise(){
       await persist();
       console.log('Configured business-owner account created.');
     }
-  } else if(process.env.NODE_ENV === 'production') {
-    console.warn('ADMIN_EMAIL / ADMIN_PASSWORD are not both configured; owner account bootstrap was skipped.');
   }
 }
 function hashPassword(password, salt=crypto.randomBytes(16).toString('hex')){
