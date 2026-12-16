@@ -8,6 +8,12 @@ Deploy this showcase as a **new Render service** and connect it to a **new, empt
 
 The local browser-storage namespace has been changed to `maison-evenement-*`, so old Emma's Decor browser drafts and sessions are not loaded into the showcase. Those old keys are not deleted.
 
+## V42 experience redesign
+
+V42 replaces the earlier split-screen public hero with an immersive editorial homepage and clearer planning call to action. The customer workspace navigation is grouped into Planning, Inspiration and Communication. The Business Studio now presents a separate role-aware sidebar grouped into Operations, Resources and Business; existing admin tab names and permission gates remain in use. The V42 styles are isolated in `src/maison-experience-v42.css`.
+
+V42 does not change the API routes, database schema, authentication model or saved customer records. Review `CHANGELOG-v42.md` and `TESTING-V42.md` for the change scope and validation boundary.
+
 ## 1. Create a fresh Supabase database
 
 1. Create a new Supabase project for the Maison Événement showcase.
