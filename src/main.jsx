@@ -10,6 +10,7 @@ import './maison-experience-v43.css';
 import './maison-experience-v44.css';
 import './maison-identity-v45.css';
 import './maison-finish-v46.css';
+import './maison-finish-v47.css';
 
 const photo = {
  hero:'/images/maison-v45/hero-garden-reception.webp',
