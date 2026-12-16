@@ -1,0 +1,82 @@
+/* V53 — My Events search control refinement */
+.event-toolbar {
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.event-toolbar .event-search {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex: 0 1 310px;
+  width: min(100%, 310px);
+  min-width: 230px;
+  min-height: 48px;
+  gap: 11px;
+  padding: 0 15px;
+  margin: 0;
+  border: 1px solid #ded6ca;
+  border-radius: 7px;
+  background: #fffdf9;
+  color: #8a7966;
+  box-shadow: 0 2px 8px rgba(49, 39, 31, .035);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  cursor: text;
+}
+.event-toolbar .event-search > svg {
+  display: block;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  color: #887763;
+}
+.event-toolbar .event-search input,
+.event-toolbar .event-search input:focus {
+  box-sizing: border-box;
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0 !important;
+  height: 46px;
+  margin: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #302a26 !important;
+  font: 400 12px/1.4 'DM Sans', sans-serif !important;
+}
+.event-toolbar .event-search input::placeholder {
+  color: #999187;
+  opacity: 1;
+}
+.event-toolbar .event-search:focus-within {
+  border-color: #9b8064;
+  background: #fffefa;
+  box-shadow: 0 0 0 3px rgba(155, 128, 100, .13);
+}
+@media (max-width: 760px) {
+  .event-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .event-toolbar .event-search {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+    padding-inline: 14px;
+  }
+  .event-toolbar .event-search input {
+    height: 47px;
+    font-size: 13px !important;
+  }
+}
+@media (max-width: 380px) {
+  .event-toolbar .event-search { padding-inline: 12px; }
+}
