@@ -1,6 +1,6 @@
-# Maison Événement — Independent Event-Studio Showcase
+# Maison Événement — Website Development Studio
 
-Maison Événement is a separately branded event-design and planning showcase built on the existing React/Vite frontend and Express API architecture. The public identity, customer-facing language and visual system have been reworked for this new showcase. The former Emma's Decor project is not the public brand.
+Maison Événement is a website design and development studio experience built on the existing React/Vite frontend and Express API architecture. The public homepage is designed to attract business customers, demonstrate industry-specific website concepts and capture qualified project enquiries. The former Emma's Decor project is not the public brand.
 
 ## Important separation before deployment
 
@@ -8,11 +8,15 @@ Deploy this showcase as a **new Render service** and connect it to a **new, empt
 
 The local browser-storage namespace has been changed to `maison-evenement-*`, so old Emma's Decor browser drafts and sessions are not loaded into the showcase. Those old keys are not deleted.
 
-## V42 experience redesign
+## V43 customer attraction and conversion
 
-V42 replaces the earlier split-screen public hero with an immersive editorial homepage and clearer planning call to action. The customer workspace navigation is grouped into Planning, Inspiration and Communication. The Business Studio now presents a separate role-aware sidebar grouped into Operations, Resources and Business; existing admin tab names and permission gates remain in use. The V42 styles are isolated in `src/maison-experience-v42.css`.
+V43 repositions the public homepage around website design and development. It includes a responsive conversion journey, an interactive set of five industry-specific concept previews, a project enquiry form, and a protected Website Leads area in the existing Business Studio. New website enquiries are stored separately from legacy event requests and can be assigned a lead status. Email replies open the owner's configured mail client; automated email delivery is not claimed. See `CHANGELOG-v43.md` and `TESTING-V43.md`.
 
-V42 does not change the API routes, database schema, authentication model or saved customer records. Review `CHANGELOG-v42.md` and `TESTING-V42.md` for the change scope and validation boundary.
+## V42 workspace foundation
+
+V42 introduced the editorial visual foundation and role-aware workspace navigation. V43 now replaces the public event-planning homepage with the website-development customer journey. The existing event planning application remains available in the authenticated workspace for preservation and transition purposes.
+
+V43 adds a separate `websiteEnquiries` collection to the existing persistent application-state document and adds protected lead-management endpoints. It does not repurpose or delete event records, replace authentication, or alter the existing database schema.
 
 ## 1. Create a fresh Supabase database
 
@@ -44,7 +48,7 @@ Payment provider variables are intentionally not required. The current payment p
 ## 3. Local development
 
 1. Install Node.js 22 or newer.
-2. Run `npm install`.
+2. Run `npm install` (dependency installation is required before a production build).
 3. Configure a local `.env` file (never commit it).
 4. Run `npm run server` for the API and `npm run dev` for Vite in separate terminals.
 
@@ -52,7 +56,7 @@ Production refuses to start without `DATABASE_URL`; local development can use th
 
 ## 4. Existing functionality retained
 
-The existing application architecture and workflows remain in place: customer registration and sign-in, event drafts and enquiries, event records, customer conversations, notifications, catalogue, inventory, quotations, team permissions, analytics, password recovery and the owner workspace. The visual brand layer is changed without replacing the API or its application-state model.
+The existing application architecture and workflows remain in place: registration and sign-in, event drafts and enquiries, event records, customer conversations, notifications, catalogue, inventory, quotations, team permissions, analytics, password recovery and the owner workspace. Website-development enquiries are kept in a separate collection and managed through the Website Leads tab. The existing API and application-state model are extended rather than replaced.
 
 ## 5. Honest feature boundaries
 

@@ -7,6 +7,8 @@ const required = [
   'index.html',
   'vite.config.js',
   'src/main.jsx',
+  'src/WebsiteHome.jsx',
+  'src/maison-experience-v43.css',
   'src/style.css',
   'src/design-system.css',
   'src/design-system-v35.css',
@@ -47,8 +49,8 @@ if (!appSource.includes('maison-evenement-guest-drafts') || !appSource.includes(
   console.error('Build preflight failed: guest draft preservation or honest pricing states are missing.');
   process.exit(1);
 }
-if (!appSource.includes("hero:'/images/celebration-hero.png'") || !appSource.includes('hero-v42')) {
-  console.error('Build preflight failed: the approved homepage hero image or V42 editorial hero is not configured.');
+if (!appSource.includes("import WebsiteHome from './WebsiteHome.jsx';") || !appSource.includes("if(mode==='home') return <WebsiteHome")) {
+  console.error('Build preflight failed: the V43 website-development homepage is not configured.');
   process.exit(1);
 }
-console.log(`Build preflight passed (Node ${process.versions.node}); stable layout foundation, V39 operations, V41 foundation and V42 experience system found.`);
+console.log(`Build preflight passed (Node ${process.versions.node}); stable workspace foundation and V43 public website experience found.`);

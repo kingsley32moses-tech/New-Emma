@@ -61,7 +61,7 @@ app.use(cors({origin:(origin,cb)=>{const sameRenderOrigin=!!process.env.RENDER_E
 app.use(express.json({ limit: '1mb' }));
 app.use((req,res,next)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('X-Frame-Options','SAMEORIGIN');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');next();});
 
-const emptyStore = () => ({ users: [], events: [], catalogue: [], inventory: [], inventoryReservations: [], inventoryMovements: [], quotes: [], messages: [], notifications: [], moodBoards: [], analytics: [], passwordResets: [], payments: [], audit: [] });
+const emptyStore = () => ({ users: [], events: [], websiteEnquiries: [], catalogue: [], inventory: [], inventoryReservations: [], inventoryMovements: [], quotes: [], messages: [], notifications: [], moodBoards: [], analytics: [], passwordResets: [], payments: [], audit: [] });
 let store = emptyStore();
 let writeQueue = Promise.resolve();
 const id = () => crypto.randomUUID();
@@ -210,6 +210,15 @@ function safeEvent(body){
  return {name:name.slice(0,120),type:type.slice(0,60),person:person.slice(0,120),contact:contact.slice(0,180),date,venue:clean(body.venue).slice(0,240),notes:clean(body.notes).slice(0,5000),budget:Math.max(0,Math.min(Number(body.budget)||0,100000000000)),guestCount:Math.max(0,Math.min(parseInt(body.guestCount,10)||0,100000)),selected:Array.isArray(body.selected)?body.selected.slice(0,100):[],palette:clean(body.palette).slice(0,80),style:clean(body.style).slice(0,80)};
 }
 app.get('/api/health',async(_,res)=>{try{if(pgPool)await pgPool.query('SELECT 1');res.json({ok:true,service:"Maison Événement API",storage:pgPool?'postgresql-jsonb':'persistent-json-fallback',version:6});}catch(error){console.error('Health check database failure:',error.message);res.status(503).json({ok:false,service:"Maison Événement API",error:'Database unavailable'});}});
+
+// Public website-development enquiry intake. Leads are stored separately from legacy event records.
+app.post('/api/website-enquiries',rateLimit,async(req,res)=>{
+ const name=clean(req.body?.name),email=clean(req.body?.email).toLowerCase(),business=clean(req.body?.business),type=clean(req.body?.type),budget=clean(req.body?.budget),details=clean(req.body?.details);
+ if(name.length<2||name.length>120||!/^\S+@\S+\.\S+$/.test(email)||email.length>180||!type||type.length>80||business.length>140||details.length>3000||budget.length>80)return res.status(400).json({error:'Please provide a valid name, email address and industry. Keep project details under 3,000 characters.'});
+ const lead={id:id(),name,email,business,type,budget,details,status:'New',createdAt:now(),updatedAt:now()};(store.websiteEnquiries||=[]).push(lead);await persist();res.status(201).json({received:true,id:lead.id,message:'Your project enquiry has been received.'});
+});
+app.get('/api/admin/website-enquiries',auth,permit('reports.read'),(req,res)=>res.json({enquiries:(store.websiteEnquiries||[]).slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))}));
+app.patch('/api/admin/website-enquiries/:id/status',auth,permit('reports.read'),async(req,res)=>{const lead=(store.websiteEnquiries||[]).find(x=>x.id===req.params.id);if(!lead)return res.status(404).json({error:'Website enquiry not found.'});const status=clean(req.body?.status);if(!['New','Contacted','In discussion','Quoted','Won','Not proceeding'].includes(status))return res.status(400).json({error:'Choose a valid lead status.'});lead.status=status;lead.updatedAt=now();await persist();res.json({enquiry:lead});});
 
 // Privacy-minimised analytics: no names, email addresses, full IPs or raw user-agent strings are stored.
 app.post('/api/analytics/track',rateLimit,async(req,res)=>{
