@@ -1,46 +1,48 @@
-# Maison Événement — Website Development Studio
+# Maison Événement — Event Business Website & Management Workspace
 
-Maison Événement is a website design and development studio experience built on the existing React/Vite frontend and Express API architecture. The public homepage is designed to attract business customers, demonstrate industry-specific website concepts and capture qualified project enquiries. The former Emma's Decor project is not the public brand.
+Maison Événement is a reusable event-business website and management experience. It connects a public customer journey—event discovery, planning requests, inspiration, proposals and conversations—with a private business-owner/team workspace for event operations. It is designed as a practical starting point for event companies that need both a customer-facing website and tools to organise their work.
+
+This repository is currently a **single-business deployment**, not a multi-tenant SaaS. Each independent event company must have its own deployment and database. A separate tenant architecture, tenant-level data isolation and company self-registration have not been implemented.
 
 ## Important separation before deployment
 
-Deploy this showcase as a **new Render service** and connect it to a **new, empty Supabase PostgreSQL database**. Do not point it at the former Emma's Decor production database. This keeps former customer accounts, event requests, messages, quotations and other business records separate and untouched. The legacy PostgreSQL table identifiers (`emma_app_state`, `emma_sessions`) are intentionally retained internally to avoid a risky schema rewrite; a fresh database will create these tables empty for this independent showcase.
+Deploy each business instance as a separate Render service and connect it to a new, empty Supabase PostgreSQL database. Do not point a new business instance at another company's production database. In particular, do not connect this Maison Événement instance to Emma's Decor's existing production database or import its records. This keeps customer accounts, event requests, messages, quotations and other business records separate and untouched. The legacy PostgreSQL table identifiers (`emma_app_state`, `emma_sessions`) are intentionally retained internally to avoid a risky schema rewrite; a fresh database creates these tables empty.
 
-The local browser-storage namespace has been changed to `maison-evenement-*`, so old Emma's Decor browser drafts and sessions are not loaded into the showcase. Those old keys are not deleted.
+The local browser-storage namespace uses `maison-evenement-*`, so old Emma's Decor browser drafts and sessions are not loaded. Those old keys are not deleted.
 
-## V43 customer attraction and conversion
+## V43 connected event-business experience
 
-V43 repositions the public homepage around website design and development. It includes a responsive conversion journey, an interactive set of six industry-specific concept previews, a project enquiry form, and a protected Website Leads area in the existing Business Studio. The six examples are illustrative portfolio concepts, not claims of completed client commissions. Demo opens and website project enquiries have separate anonymous analytics counters. New website enquiries are stored separately from legacy event requests and can be assigned a lead status. Email replies open the owner's configured mail client; automated email delivery is not claimed. See `CHANGELOG-v43.md` and `TESTING-V43.md`.
+V43 restores the correct product direction: an event-company website with a customer planning experience and a private business workspace. The original V42 event-led homepage sections, event discovery, services, inspiration, event enquiry flow and customer workspace remain. V43 adds a responsive interactive explanation of the customer and event-team experiences, and clarifies the business-owner sign-in path. The new V43 layer is additive; it does not replace the existing event workflows. See `CHANGELOG-v43.md` and `TESTING-V43.md`.
 
-## V42 workspace foundation
+## V42 experience redesign
 
-V42 introduced the editorial visual foundation and role-aware workspace navigation. V43 now replaces the public event-planning homepage with the website-development customer journey. The existing event planning application remains available in the authenticated workspace for preservation and transition purposes.
+V42 replaces the earlier split-screen public hero with an immersive editorial homepage and clearer planning call to action. The customer workspace navigation is grouped into Planning, Inspiration and Communication. The Business Studio now presents a separate role-aware sidebar grouped into Operations, Resources and Business; existing admin tab names and permission gates remain in use. The V42 styles are isolated in `src/maison-experience-v42.css`.
 
-V43 adds a separate `websiteEnquiries` collection to the existing persistent application-state document and adds protected lead-management endpoints. It does not repurpose or delete event records, replace authentication, or alter the existing database schema.
+V42 does not change the API routes, database schema, authentication model or saved customer records. Review `CHANGELOG-v42.md` and `TESTING-V42.md` for the change scope and validation boundary.
 
 ## 1. Create a fresh Supabase database
 
-1. Create a new Supabase project for the Maison Événement showcase.
+1. Create a new Supabase project for this event-business instance.
 2. Open **Connect** and copy the PostgreSQL **Session pooler** connection string suitable for Render.
 3. Keep the database password private. Never place credentials in source files, GitHub, screenshots or chat.
-4. Do not import the old Emma's Decor database or its JSONB state into this showcase database.
+4. Do not import the old Emma's Decor database or its JSONB state into this event-business database.
 
 The API creates its required tables on startup. `server/schema.sql` contains the equivalent SQL for manual setup.
 
 ## 2. Create a new Render service
 
-Create a new Render Web Service from this repository/ZIP and use the included `render.yaml` settings. The service name is `maison-evenement-showcase`.
+Create a new Render Web Service from this repository/ZIP and use the included `render.yaml` settings. The included service name is `maison-evenement-showcase`; use a separate service name for each independently deployed company.
 
 Set these environment values in Render:
 
 - `NODE_ENV=production`
 - `DATABASE_URL` = the new Maison Événement Supabase Session Pooler connection string
-- `ADMIN_EMAIL` = the showcase owner's login email
+- `ADMIN_EMAIL` = the event-business owner's login email
 - `ADMIN_PASSWORD` = a unique secret of at least 16 characters
-- `ADMIN_NAME` = the name used for the showcase owner account
+- `ADMIN_NAME` = the name used for the event-business owner account
 - `PG_POOL_SIZE=5`
 - `SESSION_TTL_DAYS=30`
-- `APP_URL` = the canonical HTTPS URL of the new showcase
+- `APP_URL` = the canonical HTTPS URL of this event-business instance
 - `RESEND_API_KEY` and `EMAIL_FROM` only after a sender domain has been verified with Resend
 
 Payment provider variables are intentionally not required. The current payment panel reports configuration readiness only; it does not collect money.
@@ -48,7 +50,7 @@ Payment provider variables are intentionally not required. The current payment p
 ## 3. Local development
 
 1. Install Node.js 22 or newer.
-2. Run `npm install` (dependency installation is required before a production build).
+2. Run `npm install`.
 3. Configure a local `.env` file (never commit it).
 4. Run `npm run server` for the API and `npm run dev` for Vite in separate terminals.
 
@@ -56,7 +58,7 @@ Production refuses to start without `DATABASE_URL`; local development can use th
 
 ## 4. Existing functionality retained
 
-The existing application architecture and workflows remain in place: registration and sign-in, event drafts and enquiries, event records, customer conversations, notifications, catalogue, inventory, quotations, team permissions, analytics, password recovery and the owner workspace. Website-development enquiries are kept in a separate collection and managed through the Website Leads tab. The existing API and application-state model are extended rather than replaced.
+The existing application architecture and workflows remain in place: customer registration and sign-in, event drafts and enquiries, event records, customer conversations, notifications, catalogue, inventory, quotations, team permissions, analytics, password recovery and the owner workspace. The visual brand layer is changed without replacing the API or its application-state model.
 
 ## 5. Honest feature boundaries
 
@@ -64,8 +66,7 @@ The existing application architecture and workflows remain in place: registratio
 - Password recovery requires correctly configured Resend credentials and a verified sender domain.
 - Quotations are proposals; accepting one is not a signed contract, confirmed booking or proof of payment.
 - PayChangu and PayPal are not active checkout integrations. No payment capture, webhook verification, reconciliation or refund workflow is claimed as complete.
-- Sample photographs and inspiration references are illustrative. They are not represented as commissioned Maison Événement client work.
-- The public site includes an unobtrusive showcase disclosure. Replace all illustrative content with approved business information before representing this as a live operating company.
+- Sample photographs and preview UI are illustrative. Replace them with approved company branding, service information and images before using the deployment as a live event-business website.
 
 ## 6. Release checks
 
@@ -78,12 +79,12 @@ npm run pwds:check
 node --check server/index.js
 ```
 
-Then test in a browser: public navigation, mobile drawer, event planner, guest draft persistence, registration, login, password reset, customer event ownership, quotes, messages, notifications, catalogue, inventory, team permission boundaries and analytics. Test the new empty database before adding showcase data. Check Android Chrome, tablet and desktop. The included source-level checks do not replace these live tests.
+Then test in a browser: public navigation, mobile drawer, event planner, guest draft persistence, registration, login, password reset, customer event ownership, quotes, messages, notifications, catalogue, inventory, team permission boundaries and analytics. Test the new empty database before adding business data. Check Android Chrome, tablet and desktop. The included source-level checks do not replace these live tests.
 
 ## Data protection and deployment rules
 
-- Do not connect the new showcase to the former Emma's Decor database.
-- Do not copy real customer data, personal contact details, private messages or quotations into the showcase.
+- Do not connect this deployment to the former Emma's Decor database or another company's database.
+- Do not copy real customer data, personal contact details, private messages or quotations between company deployments.
 - Keep the old database intact as a separate archive until its owner decides what to do with it.
 - Use one Render instance while the current application stores business state in a single JSONB row; concurrent multi-instance writes are not safe.
 - The `/api/health` endpoint checks API/database connectivity, not every workflow.

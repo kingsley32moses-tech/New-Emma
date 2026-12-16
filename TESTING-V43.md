@@ -2,25 +2,24 @@
 
 | Check | Result |
 |---|---|
-| Website-development public homepage | Implemented; JSX parse PASS |
-| Six interactive industry demonstrations | Implemented; source check PASS |
-| Conversion-led process and project enquiry journey | Implemented; JSX parse PASS |
-| Public enquiry API validation and rate limiting | Implemented; server syntax PASS |
-| Website showcase demo-open and project-enquiry analytics | Implemented with separate counters; server syntax PASS |
-| Separate persistent website-lead collection | Implemented; source check PASS |
-| Protected owner lead list and status updates | Implemented using existing `reports.read` permission; source check PASS |
-| Business Studio Website Leads tab | Implemented; JSX parse PASS |
-| Existing event workflows and records | Preserved; no event-record conversion or deletion added |
+| Correct event-business product direction restored | PASS — source checked |
+| V42 event-led homepage and original section plan retained | PASS — source checked |
+| Interactive customer / event-business workspace switch | PASS — JSX parsed and source checked |
+| Customer planning, mood board, proposals and messages explained | PASS — source checked |
+| Business requests, calendar, catalogue, inventory, quotations, team and reports explained | PASS — source checked |
+| Owner/team sign-in reuses existing role-aware authentication | PASS — source checked |
+| Payment state described honestly as inactive | PASS — source checked |
+| Responsive and reduced-motion styles for V43 section | PASS — CSS source checked |
+| API routes, database schema and authentication logic | NOT CHANGED |
+| Existing customer and owner workspace source | PRESERVED |
 | Prebuild gate | PASS |
-| PWDS source checks | PASS — 32 checks |
-| Express server JavaScript syntax | PASS |
-| JSX/TSX syntax parse with TypeScript compiler | PASS — `src/main.jsx`, `src/WebsiteHome.jsx` |
-| Vite production build | NOT RUN — dependency installation timed out; offline package cache unavailable |
-| Browser interaction tests | NOT RUN |
-| Authentication and live database end-to-end tests | NOT RUN |
-| Android and desktop physical-device tests | NOT RUN |
-| Automated email delivery | NOT configured; owner reply shortcut opens their email client |
+| PWDS source checks | PASS — 34 checks |
+| JSX parser | PASS — main app and shared planning component |
+| Express server and project script syntax | PASS — `node --check` |
+| CSS brace balance | PASS — all source stylesheets |
+| Vite production build | NOT COMPLETED — dependency installation timed out; Vite is unavailable in this environment |
+| Browser workflow tests | NOT RUN |
+| Live database and role-permission tests | NOT RUN |
+| Android Chrome and desktop testing | NOT RUN |
 
-The portfolio direction was clarified: the public homepage is a showcase of website concepts and capabilities offered to customers, not a SaaS/business platform being sold. Six concept categories are available. Website demo-open and project-enquiry analytics now use accepted, separate event types.
-
-Source checks are not production approval. Complete dependency installation, production compilation, staging/API tests and Android/desktop browser testing before public deployment.
+The source-level checks passed, but they are not production approval. Complete dependency installation, the Vite build, browser workflows, live database and role-permission checks, and Android/desktop testing in an isolated staging deployment with a new empty database before launch.

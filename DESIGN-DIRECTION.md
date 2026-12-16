@@ -2,7 +2,7 @@
 
 ## Brand position
 
-**Maison Événement** is presented as an independent event-design and planning studio. Its visual character should feel editorial, warm, assured and contemporary: a considered creative studio rather than a generic event template.
+**Maison Événement** is a reusable event-business website and management experience. It connects customers who are planning events with the event company team managing requests, schedules, resources, proposals and communication. Its visual character should feel editorial, warm, assured and contemporary: a considered event brand rather than a generic dashboard template.
 
 Brand line: **EVENT DESIGN · PLANNING · EXPERIENCES**
 
@@ -30,6 +30,6 @@ Tagline: **Every occasion deserves to be extraordinary.**
 9. Never claim a requested date is booked until the business confirms it.
 10. Never claim a proposal is paid or a payment is received unless verified by a payment provider.
 
-## Showcase integrity
+## Product and deployment integrity
 
-This is an independent showcase concept. Sample photographs and demonstration content must not be described as completed client commissions, endorsements or verified business history. The new Render service must use a new empty database; the former Emma's Decor customer records remain separate and untouched.
+This release is a single-business event website and workspace, not a multi-tenant SaaS. Each event company must receive a separate deployment and database. Sample photographs and preview content must not be described as completed client commissions, endorsements or verified business history. Never connect a new instance to Emma's Decor's existing production database; those customer records remain separate and untouched. Online payment processing is not active unless a later release completes provider checkout, webhook verification, reconciliation and refund testing.
