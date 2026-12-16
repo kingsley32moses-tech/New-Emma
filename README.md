@@ -77,3 +77,9 @@ Then test in a browser: public navigation, mobile drawer, event planner, guest d
 - Keep the old database intact as a separate archive until its owner decides what to do with it.
 - Use one Render instance while the current application stores business state in a single JSONB row; concurrent multi-instance writes are not safe.
 - The `/api/health` endpoint checks API/database connectivity, not every workflow.
+
+## V41 experience redesign
+
+V41 replaces the accumulated V37 public refinement override with a consolidated Maison Événement experience stylesheet layered over the stable V35 layout foundation and V39 operational styles. The public website now uses an editorial split hero, stronger story-led page hierarchy, more deliberate service and inspiration layouts, and a clearer three-stage planning process. Customer and management workspaces use the same token system for typography, surfaces, controls, cards and navigation.
+
+See `CHANGELOG-v41.md` and `TESTING-V41.md` for the scope and honest validation record. The Vite production build and live/browser/device tests remain unverified because dependency installation timed out in the preparation environment. This release is a design and source refinement, not production approval. Continue to use an isolated staging deployment and a new empty database as specified above.

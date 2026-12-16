@@ -14,7 +14,7 @@ const required = [
   'public/images/celebration-fallback.svg',
   'public/images/celebration-hero.png',
   'src/catalogue-board-v36.css',
-  'src/design-refinement-v37.css',
+  'src/maison-experience-v41.css',
   'CHANGELOG-v35.md',
   'src/color-refresh-v18.css',
   'src/typography-v19.css',
@@ -38,8 +38,8 @@ for (const name of ['vite', '@vitejs/plugin-react', 'react', 'react-dom', 'lucid
 
 const appSource = fs.readFileSync(path.join(root, 'src/main.jsx'), 'utf8');
 const cssImports = appSource.match(/import\s+['"][^'"]+\.css['"]/g) || [];
-if (cssImports.length !== 4 || !appSource.includes("import './design-system-v35.css';") || !appSource.includes("import './design-refinement-v37.css';") || !appSource.includes("import './pwds-operations-v39.css';") || !appSource.includes("import './maison-brand-v40.css';")) {
-  console.error('Build preflight failed: expected the consolidated V35 system, V37 refinement and V39 operations stylesheets.');
+if (cssImports.length !== 3 || !appSource.includes("import './design-system-v35.css';") || !appSource.includes("import './pwds-operations-v39.css';") || !appSource.includes("import './maison-experience-v41.css';")) {
+  console.error('Build preflight failed: expected the stable layout foundation, V39 operations and consolidated V41 experience system.');
   process.exit(1);
 }
 if (!appSource.includes('maison-evenement-guest-drafts') || !appSource.includes('Price to be confirmed')) {
@@ -50,4 +50,4 @@ if (!appSource.includes("hero:'/images/celebration-hero.png'")) {
   console.error('Build preflight failed: the approved homepage hero image is not configured.');
   process.exit(1);
 }
-console.log(`Build preflight passed (Node ${process.versions.node}); V36 catalogue grouping, V37 refinement, V39 operations and V40 Maison brand stylesheet found.`);
+console.log(`Build preflight passed (Node ${process.versions.node}); stable layout foundation, V39 operations and V41 experience system found.`);

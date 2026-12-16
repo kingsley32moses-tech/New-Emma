@@ -49,7 +49,10 @@ const checks = [
   ['Maison Événement identity is present in customer-facing app', app.includes('Maison Événement') && app.includes('EVENT DESIGN · PLANNING · EXPERIENCES')],
   ['Former brand is absent from customer-facing app and shared chat component', !/emma.?s decor/i.test(app) && !/emma.?s decor/i.test(fs.readFileSync(path.join(root, 'src/components/PlanningComponents.jsx'), 'utf8'))],
   ['Independent showcase uses a separate browser-storage namespace', app.includes('maison-evenement-guest-drafts') && app.includes('maison-evenement-auth')],
-  ['V40 identity stylesheet is imported after legacy styles', app.includes("import './maison-brand-v40.css';")],
+  ['V41 consolidated experience system is imported after stable layout and operations styles', app.includes("import './maison-experience-v41.css';") && app.indexOf("import './maison-experience-v41.css';") > app.indexOf("import './pwds-operations-v39.css';")],
+  ['V41 removes the accumulated V37 refinement override from the active import chain', !app.includes("import './design-refinement-v37.css';")],
+  ['V41 public hero uses the editorial split composition', app.includes('hero-art-frame') && app.includes('Gather beautifully.')],
+  ['V41 responsive layouts and reduced-motion support are present', fs.readFileSync(path.join(root, 'src/maison-experience-v41.css'), 'utf8').includes('@media(max-width:760px)') && fs.readFileSync(path.join(root, 'src/maison-experience-v41.css'), 'utf8').includes('prefers-reduced-motion:reduce')],
   ['New Render service is named for the independent showcase', fs.readFileSync(path.join(root, 'render.yaml'), 'utf8').includes('name: maison-evenement-showcase')],
   ['Deployment guide requires a fresh database and prohibits former customer data reuse', fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('new, empty Supabase PostgreSQL database') && fs.readFileSync(path.join(root, 'README.md'), 'utf8').includes('Do not copy real customer data')]
 ];
