@@ -13,6 +13,7 @@ import './maison-finish-v46.css';
 import './maison-finish-v47.css';
 import './maison-finish-v48.css';
 import './maison-finish-v49.css';
+import './maison-finish-v51.css';
 
 const photo = {
  hero:'/images/maison-v45/hero-garden-reception.webp',

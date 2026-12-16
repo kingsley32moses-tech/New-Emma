@@ -10,12 +10,14 @@ Tagline: **Every occasion deserves to be extraordinary.**
 
 ## Visual identity
 
-- Deep plum and soft charcoal provide confidence and structure.
-- Warm ivory and stone create breathing room.
-- Muted antique brass is reserved for small details and emphasis.
+- Deep plum and softened charcoal provide a recognisable, composed identity.
+- Warm ivory, parchment and stone create breathing room without making every section the same beige.
+- Muted antique brass is reserved for small details and emphasis; it is never used as a broad gold-gradient effect.
 - Dusty rose is a restrained supporting accent, not a dominant colour.
 - Cormorant Garamond carries expressive editorial headings; DM Sans supports navigation, forms and dense application information.
-- The monogram is a restrained typographic “M”, not a decorative flower icon.
+- The monogram is a restrained typographic “ME”, not a decorative flower icon.
+- Public pages use editorial composition, varied image proportions and intentional section rhythm; the private workspace remains denser and task-focused.
+- Photography must be genuine business work or clearly labelled styling inspiration. Avoid repeated images pretending to be separate portfolio projects.
 
 ## Experience principles
 
