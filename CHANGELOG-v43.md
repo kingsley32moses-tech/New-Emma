@@ -19,3 +19,10 @@
 
 ## Validation boundary
 - Production build and source checks are recorded separately in TESTING-V43.md. Browser, live database, real email delivery and physical-device tests require staging credentials and deployment.
+
+
+## Portfolio clarification and analytics correction
+- Confirmed the public purpose: Maison Événement showcases website concepts and capabilities that can be created for customers; it is not presented as a SaaS product or business platform for sale.
+- Expanded the industry showcase to six concept categories: retail, restaurants, education, hotels, professional services and events.
+- Kept the private owner workspace demonstration as an illustrative example of the management area that can accompany a customer's website, not as a product offering.
+- Enabled anonymous analytics events for opening an interactive website concept and submitting a website project enquiry. Added separate dashboard counts and conversion rate for website-project enquiries, distinct from legacy event enquiries.

@@ -10,7 +10,7 @@ The local browser-storage namespace has been changed to `maison-evenement-*`, so
 
 ## V43 customer attraction and conversion
 
-V43 repositions the public homepage around website design and development. It includes a responsive conversion journey, an interactive set of five industry-specific concept previews, a project enquiry form, and a protected Website Leads area in the existing Business Studio. New website enquiries are stored separately from legacy event requests and can be assigned a lead status. Email replies open the owner's configured mail client; automated email delivery is not claimed. See `CHANGELOG-v43.md` and `TESTING-V43.md`.
+V43 repositions the public homepage around website design and development. It includes a responsive conversion journey, an interactive set of six industry-specific concept previews, a project enquiry form, and a protected Website Leads area in the existing Business Studio. The six examples are illustrative portfolio concepts, not claims of completed client commissions. Demo opens and website project enquiries have separate anonymous analytics counters. New website enquiries are stored separately from legacy event requests and can be assigned a lead status. Email replies open the owner's configured mail client; automated email delivery is not claimed. See `CHANGELOG-v43.md` and `TESTING-V43.md`.
 
 ## V42 workspace foundation
 
