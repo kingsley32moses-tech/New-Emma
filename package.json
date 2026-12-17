@@ -1,33 +1,23 @@
 {
-  "name": "maison-evenement-showcase",
+  "name": "acedia",
+  "version": "1.0.0",
   "private": true,
-  "version": "1.28.0",
-  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview",
-    "server": "node server/index.js",
-    "migrate:json-to-postgres": "node server/migrate-json-to-postgres.js",
-    "start": "node server/index.js",
-    "migrate:postgres-to-supabase": "node server/migrate-postgres-to-supabase.js",
-    "prebuild": "node scripts/prebuild-check.mjs",
-    "pwds:check": "node scripts/pwds-check.mjs"
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "preflight": "node scripts/preflight.mjs",
+    "audit": "node scripts/source-audit.mjs && node scripts/role-workflow-audit.mjs",
+    "test:regressions": "node --test scripts/regression-bugs.test.mjs scripts/academic-mastery.test.mjs scripts/groups-community.test.mjs scripts/study-pause.test.mjs scripts/study-question-quality.test.mjs scripts/study-notebook.test.mjs scripts/preflight.test.mjs scripts/product-experience.test.mjs scripts/connected-learning.test.mjs scripts/study-tutor.test.mjs scripts/onboarding-guide.test.mjs scripts/school-impact.test.mjs scripts/affiliate-program.test.mjs scripts/platform-finance.test.mjs scripts/school-popularity.test.mjs scripts/payment-launch-readiness.test.mjs scripts/school-commerce.test.mjs"
   },
-  "dependencies": {
-    "@vitejs/plugin-react": "4.3.4",
-    "vite": "5.4.14",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "lucide-react": "0.468.0",
-    "express": "4.21.2",
-    "cors": "2.8.5",
-    "pg": "8.13.1"
+  "devDependencies": {
+    "concurrently": "^9.1.2"
   },
-  "devDependencies": {},
   "engines": {
-    "node": "22.x",
-    "npm": "10.x"
-  },
-  "packageManager": "npm@10.9.2"
+    "node": ">=20"
+  }
 }

@@ -1,106 +1,131 @@
-# Maison Événement — Event Company Website & Private Management Workspace
+# Acedia
 
-Maison Événement is **one event company** offering event planning, styling, décor and coordination for weddings, bridal celebrations, birthdays and corporate occasions. The public website represents Maison Événement itself: its services, approach, styling, customer enquiries and event relationships. It is not a marketplace, directory, multi-company platform or website builder for competing event businesses.
+Acedia is a standalone, multi-school learning platform designed for school deployment on Render. It is completely separate from NicheFlow: it has its own code, database, accounts, visual identity and deployment configuration.
 
-The private customer and team areas support the same company. Customers can submit and follow their own event requests, review proposals and communicate with the Maison team. The owner and authorised staff use the private Business Studio to manage Maison's enquiries, bookings, catalogue, inventory, quotations, team and operations. These management tools are behind sign-in and are not the public brand proposition.
+## Current functionality
 
-The project uses a single-business deployment and a dedicated database for Maison Événement. Do not create separate company registrations, competitor listings, business profiles or multi-tenant functionality as part of this product direction.
+- School registration and login with JWT authentication and school-scoped data access.
+- Role-aware workspaces for school administrators, teachers and students.
+- Class creation and student/teacher account management.
+- Assignments with class targeting, due dates and scheduled publication. Scheduled work becomes visible in the student workspace at its publication time; the workspace refreshes periodically while open.
+- Student assignment submissions and teacher marking/feedback.
+- Teacher-created multiple-choice quizzes (up to 30 questions, 2–6 options per question), automatic marking, student results and retakes.
+- Learning-material uploads with school, class or private visibility rules.
+- In-app PDF and DOCX reading, PDF first-page cover thumbnails, optional Word-document cover images, and recognisable image/file cards in the student library.
+- In-app PDF and image reader, plain-text preview, and download fallback for Word/other supported files.
+- Study-session logs, daily focused-time summaries, understanding ratings and reflections.
+- Teacher/admin reporting with student averages, highest/lowest assessment results, number of assessments and recorded study time.
+- PostgreSQL schema initialization and additive migrations for the new assessment/scheduling tables and columns.
+- Render Blueprint with PostgreSQL and a persistent disk for uploaded files.
 
-## Important data separation before deployment
+## Important production notes
 
-Connect this Maison Événement instance to its own new, empty Supabase PostgreSQL database. Do not point it at Emma's Decor's existing production database or import Emma's records. This keeps the two businesses' customer accounts, event requests, messages, quotations and other records separate. The legacy PostgreSQL table identifiers (`emma_app_state`, `emma_sessions`) are intentionally retained internally to avoid a risky schema rewrite; a fresh database creates these tables empty.
+This is a functional release candidate, not a certified school information system. It includes verified parent-child linking, in-app notifications, school-scoped audit events, attendance, academic administration, finance records, library circulation and platform subscription administration. Before using real student records, complete the two-tenant authorization tests and backup/restore checks in `FIVE-PHASE-IMPLEMENTATION-AND-LAUNCH.md`. File malware scanning/antivirus, password reset, formal data-retention workflows and email/SMS/push delivery are not included. Notifications are in-app only. Student fee and Acedia subscription records are manually maintained; the application does not process or verify bank/mobile-money payments.
 
-The local browser-storage namespace uses `maison-evenement-*`, so old Emma's Decor browser drafts and sessions are not loaded. Those old keys are not deleted.
+The Render Blueprint uses a persistent disk for uploaded files because the ordinary service filesystem is ephemeral. A single-service persistent disk is not a substitute for scalable private object storage. File type and size filters are not antivirus protection. Do not upload sensitive official records until storage access, backup, retention and security controls have been reviewed.
 
-## Company-first public experience
+Scheduled assignments are released automatically inside the student workspace based on their `publish_at` time. This implementation does not send email, SMS or push notifications.
 
-The public homepage is designed to introduce Maison Événement as one event company. Its navigation focuses on the company's services, styling direction, story, planning process and contact. Event categories such as weddings, birthdays, bridal celebrations and corporate events are occasions Maison serves—not separate businesses or marketplace categories.
+## Local setup
 
-The customer planning and private team workspace remain connected behind sign-in. The public website should lead customers towards Maison's own services and enquiry process, not towards competing providers. See `CHANGELOG-v44.2.md` and `TESTING-V44.2.md` for the latest correction to the public identity and homepage.
+1. Install Node.js 20+ and PostgreSQL.
+2. Copy `.env.example` to `.env` in the project root and set `DATABASE_URL` and a long random `JWT_SECRET`.
+3. Optionally set `UPLOAD_DIR` to a durable local directory.
+4. Run `npm install`.
+5. Run `npm run preflight` to check environment-variable formatting (it does not test database credentials).
+6. Run `npm run dev`.
+7. Open `http://localhost:5173`.
 
-## 1. Create a fresh Supabase database
+The server initializes the required tables and additive schema changes on startup. API runs on port 10000 by default.
 
-1. Create a new Supabase project for this Maison Événement instance.
-2. Open **Connect** and copy the PostgreSQL **Session pooler** connection string suitable for Render.
-3. Keep the database password private. Never place credentials in source files, GitHub, screenshots or chat.
-4. Do not import the old Emma's Decor database or its JSONB state into this event-business database.
+## Render deployment
 
-The API creates its required tables on startup. `server/schema.sql` contains the equivalent SQL for manual setup.
+1. Push this folder to its own GitHub repository.
+2. In Render, choose **New + → Blueprint** and select the Acedia repository.
+3. Review the web service, PostgreSQL database and persistent disk created by `render.yaml`.
+4. After Render creates the service URL, update `CLIENT_ORIGIN` to that exact URL if necessary.
+5. Deploy and check the service logs and `/api/health` endpoint.
+6. Create a school account, then test admin, teacher and student workflows using separate accounts before onboarding a school.
 
-## 2. Configure the Maison Événement Render service
+## API additions
 
-Deploy this project as the Maison Événement event-company website using the included `render.yaml` settings. The Render service name is a technical deployment identifier; it does not mean that the public website is a multi-business platform.
+- `GET/POST /api/quizzes`
+- `POST /api/quizzes/:id/attempt`
+- `GET /api/quiz-results`
+- `GET /api/reports`
+- `GET /api/materials/:id/view`
+- `GET /api/materials/:id/download`
 
-Set these environment values in Render:
+## First account
 
-- `NODE_ENV=production`
-- `DATABASE_URL` = the new Maison Événement Supabase Session Pooler connection string
-- `ADMIN_EMAIL` = the Maison Événement owner's login email
-- `ADMIN_PASSWORD` = a unique secret of at least 16 characters
-- `ADMIN_NAME` = the name used for the Maison Événement owner account
-- `PG_POOL_SIZE=5`
-- `SESSION_TTL_DAYS=30`
-- `APP_URL` = the canonical HTTPS URL of this Maison Événement instance (also used to allow same-origin API requests on a custom domain)
-- `ALLOWED_ORIGINS` = optional comma-separated HTTPS origins for any separately hosted approved frontend; leave blank for a same-origin Render deployment
-- `RESEND_API_KEY` and `EMAIL_FROM` only after a sender domain has been verified with Resend
+Use the public **Create school account** flow. This creates a school and its first school-admin user. The administrator can create classes and teacher/student accounts from the school workspace.
 
-Payment provider variables are intentionally not required. The current payment panel reports configuration readiness only; it does not collect money.
+## School community features
+The authenticated school workspace includes a school feed, audience-targeted announcements, school groups, a shared events calendar, internal direct messaging and editable school profile details. Community data is scoped to the authenticated `school_id`. Students and parents can message school administrators and teachers; student-to-student direct messaging is not enabled in this release. The database tables are created additively by `initDb()`.
 
-## 3. Local development
+### Public school discovery
+The public directory is available from the sign-in screen and the authenticated workspace. School pages use shareable paths in the form `/schools/:slug`. Administrators maintain the listing in **School Profile**, including location, education level, programmes, facilities, admissions, achievements and optional cover image URL. Set **Show this school in public discovery** to control listing visibility.
 
-1. Install Node.js 22 or newer.
-2. Run `npm install`.
-3. Configure a local `.env` file (never commit it).
-4. Run `npm run server` for the API and `npm run dev` for Vite in separate terminals.
+Prospective students, parents/guardians, teachers and staff can submit a membership application from a school's public page. Applicants choose their password at application time, but the account is not created until an administrator approves the application in **Membership Requests**. Approved accounts are created inside that school's tenant; rejected applications do not create accounts. If an email is used by more than one school, sign in with the school's profile slug as the school code.
 
-Production refuses to start without `DATABASE_URL`, a valid owner email, an owner password of at least 16 characters, and a canonical HTTPS `APP_URL`; local development can use the JSON fallback.
 
-## 4. Existing functionality retained
+## School operations update
 
-The existing application architecture and workflows remain in place: customer registration and sign-in, event drafts and enquiries, event records, customer conversations, notifications, catalogue, inventory, quotations, team permissions, analytics, password recovery and the owner workspace. The visual brand layer is changed without replacing the API or its application-state model.
+This release adds school-scoped attendance registers, an administrator-only fee ledger with manual payment recording, and class timetable management. The fee ledger is an internal record-keeping tool; it does not process or verify online payments. New tables are created additively by the existing database initializer.
 
-## 5. Honest feature boundaries
+### New API routes
+- `GET/POST /api/operations/attendance` — teachers and administrators can view and mark attendance for students belonging to their school.
+- `GET/POST /api/operations/fees` — administrators can create and view fee records for their own students.
+- `POST /api/operations/fees/:id/record-payment` — administrators can record an amount received against a fee record.
+- `GET/POST /api/operations/timetable` — teachers can view their school's timetable; administrators can create entries.
 
-- Visitor analytics are session-level estimates and begin only after this release is deployed; they do not reconstruct historical visits or identify a verified unique person.
-- Password recovery requires correctly configured Resend credentials and a verified sender domain.
-- Quotations are proposals; accepting one is not a signed contract, confirmed booking or proof of payment.
-- PayChangu and PayPal are not active checkout integrations. No payment capture, webhook verification, reconciliation or refund workflow is claimed as complete.
-- Sample photographs and preview UI are illustrative. Replace illustrative photographs with approved Maison Événement event photography and confirm the final service descriptions, packages and contact details before using the deployment as the live company website.
+Before production use, apply the additive schema migration against a backup of the production database, verify the frontend build in the deployment environment, and test role restrictions using separate school accounts.
 
-## 6. Release checks
+## Academic administration
 
-Run:
+The Academic Administration workspace is available to school administrators and includes student admission records, teacher profiles, class transfers, examinations and subject results, guardian links, and school document uploads. These routes use the authenticated school ID for tenant isolation. Parent/student report-card access is restricted to published examinations and verified guardian links.
+
+Before production deployment, run the application against a staging PostgreSQL database first so the additive `initDb()` migrations can be verified. Confirm `UPLOAD_DIR` is on persistent storage for uploaded school documents; Render ephemeral disks do not preserve files across redeploys unless a persistent disk is configured. Verify backups and restore procedures before storing official student records.
+
+## Latest source hardening notes — 26 November 2026
+
+The latest source audit aligns read and send permissions for direct messages, prevents students/parents from reading draft examination results, rejects invalid attendance dates and timetable times, avoids approving membership requests when account creation collides, and removes uploaded files if their database insert fails. The health endpoint now checks PostgreSQL connectivity. Startup now requires `DATABASE_URL` and a `JWT_SECRET` of at least 32 characters.
+
+These are source-level changes, not a substitute for database-backed tests. Tenant isolation still needs to be tested with at least two independent school accounts across every feature. Database foreign keys are not yet composite school-scoped constraints, so the API-level school filters and authorization checks must be verified in staging before real student records are used.
+
+## Extended school operations (November 2026)
+
+The current source includes a verified-parent portal, in-app notification inbox, finance planning/expense records, and a library catalogue with loan/return tracking. School administrators can create fee plans and record school expenses; existing fee records remain the ledger of amounts billed and payments manually recorded by the school. These features do not collect money or verify bank/mobile-money transactions.
+
+Parents can view a child's attendance, fee balance, assignments, study history and published exam results only after a school administrator verifies the guardian relationship. Students can view only their own portal overview. Notifications are in-app only; email, SMS and push delivery are not configured. Administrative write requests are logged to a school-scoped audit table.
+
+New API groups include `/api/portal`, `/api/notifications`, `/api/finance`, `/api/library` and `/api/audit-events`. Library loans are issued and returned by authorized school staff, and inventory counts are updated transactionally.
+
+### Recent operations additions
+School administrators can apply a fee structure to all students or a selected class to create individual fee ledger records. Teachers and administrators can issue and return library books from the Library Circulation workspace. Students receive in-app notifications for immediately published assignments and marked submissions. These features remain internal school records and do not constitute payment processing or external messaging.
+
+
+### School-controlled fee plans and instalments
+Each school controls its own student fees independently of the Acedia subscription charged to the school. Administrators can create fee structures, apply them to a class or all students, create a custom equal-instalment schedule for an individual fee (2–24 instalments with a school-selected first due date and interval), record full or partial payments with method/date/reference, and review payment history and outstanding balances. Parent/student portal fee views include instalment due dates and status. These are school accounting records: Acedia does not collect, transfer, or verify money and does not connect to a bank or mobile-money provider.
+
+
+## Acedia platform subscription
+The platform subscription is paid by each school to Acedia and is separate from school-owned student fees. New school registrations are pending until the platform owner manually verifies payment and activates access. The owner console is available at `/platform-admin`. Configure `PLATFORM_ADMIN_EMAIL` and `PLATFORM_ADMIN_PASSWORD_HASH` as Render environment variables. Generate a bcrypt hash after installing dependencies with:
 
 ```bash
-npm install --include=dev --no-audit --no-fund
-npm run build
-npm run pwds:check
-node --check server/index.js
+node --input-type=module -e "import bcrypt from 'bcryptjs'; console.log(await bcrypt.hash(process.argv[1], 12));" 'replace-with-a-strong-password'
 ```
 
-The repository currently does not include a generated `package-lock.json`; dependency resolution is therefore not yet fully reproducible. Generate and commit the lockfile from a trusted networked Node 22 / npm 10 environment before the production release. The CI workflow intentionally does not enable npm cache until that lockfile exists.
+Store only the resulting hash in `PLATFORM_ADMIN_PASSWORD_HASH`; do not put the plain password in GitHub, ZIP files, or frontend code. On the first successful owner login after this update, Acedia creates a persistent owner credential record from those environment values. After that, the owner can use **Profile & Security** in `/platform-admin` to change the email and/or password. Every change requires the current password; new passwords must be at least 12 characters and must be confirmed. A credential change revokes other owner sessions and issues a fresh token to the current browser. Once the persistent owner record exists, later changes are managed in the dashboard and are not overwritten by environment values on restart. Existing installations should retain their current owner login for the first sign-in, then change it in Profile & Security. The console supports manual payment verification and subscription activation/renewal/suspension. It does not connect to mobile-money or bank payment APIs.
 
-Then test in a browser: public navigation, mobile drawer, event planner, guest draft persistence, registration, login, password reset, customer event ownership, quotes, messages, notifications, catalogue, inventory, team permission boundaries and analytics. Test the new empty database before adding business data. Check Android Chrome, tablet and desktop. The included source-level checks do not replace these live tests.
+## Five-phase release and launch checks
 
-## Data protection and deployment rules
+See `FIVE-PHASE-IMPLEMENTATION-AND-LAUNCH.md` for the student/teacher, parent/administration, analytics/library/communication, finance/subscription, and security/database acceptance checks. Complete the staging tenant-isolation and backup/restore tests before using real student data.
 
-- Do not connect this deployment to the former Emma's Decor database or another company's database.
-- Do not copy real customer data, personal contact details, private messages or quotations between company deployments.
-- Keep the old database intact as a separate archive until its owner decides what to do with it.
-- Use one Render instance while the current application stores business state in a single JSONB row; concurrent multi-instance writes are not safe.
-- The `/api/health` endpoint checks API/database connectivity, not every workflow.
+## Teacher & School Management Upgrade
 
-## V41 experience redesign
-
-V41 replaces the accumulated V37 public refinement override with a consolidated Maison Événement experience stylesheet layered over the stable V35 layout foundation and V39 operational styles. The public website now uses an editorial split hero, stronger story-led page hierarchy, more deliberate service and inspiration layouts, and a clearer three-stage planning process. Customer and management workspaces use the same token system for typography, surfaces, controls, cards and navigation.
-
-See `CHANGELOG-v41.md` and `TESTING-V41.md` for the scope and honest validation record. The Vite production build and live/browser/device tests remain unverified because dependency installation timed out in the preparation environment. This release is a design and source refinement, not production approval. Continue to use an isolated staging deployment and a new empty database as specified above.
+The Teacher and School Admin workspaces include a dedicated **Gradebook & Exams** page. Teachers can create examinations and enter marks for students within their assigned classes; school administrators can additionally publish or complete examinations. Existing attendance, timetable, admissions, teacher-profile, finance and academic administration tools are reused rather than duplicated. See `TEACHER-SCHOOL-MANAGEMENT-UPGRADE-ROUND-1.md` for scope and remaining phases.
 
 
-## V50 launch hardening
-
-- Production startup now fails closed if the owner account credentials or canonical HTTPS `APP_URL` are missing.
-- The canonical `APP_URL` and Render service URL are accepted as same-origin API origins; explicitly approved additional frontend origins can be listed in `ALLOWED_ORIGINS`.
-- PostgreSQL idle-client errors are logged rather than becoming unhandled pool events.
-- The GitHub Actions workflow no longer requests npm dependency caching without a lockfile.
-- See `LAUNCH-CHECKLIST-V50.md` for the remaining human, provider and live-environment release gates.
+### Round 34 update
+Report-card endpoints reject malformed student identifiers and retain role-specific visibility: students see their own card, parents need a verified guardian link, teachers need an assigned class, and only published examination results are returned. Examination scheduling validates real YYYY-MM-DD calendar dates and bounded titles.

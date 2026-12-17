@@ -1,42 +1,43 @@
+databases:
+  - name: edutrack-db
+    plan: 0.5c-1g
+    diskSizeGB: 15
+    databaseName: edutrack
+    user: edutrack
+
 services:
   - type: web
-    name: maison-evenement-showcase
+    name: edutrack
     runtime: node
-    plan: 0.5c-512mb
-    region: singapore
-    buildCommand: npm install --include=dev --no-audit --no-fund && npm run build
-    startCommand: npm start
+    plan: starter
+    disk:
+      name: edutrack-uploads
+      mountPath: /var/data/uploads
+      sizeGB: 1
+    buildCommand: npm install && npm run build
+    startCommand: npm run preflight && npm start
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_VERSION
-        value: 22.16.0
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        sync: false
-      - key: ADMIN_NAME
-        value: Business Owner
-      - key: ADMIN_EMAIL
-        sync: false
-      - key: ADMIN_PASSWORD
+        fromDatabase:
+          name: edutrack-db
+          property: connectionString
+      - key: JWT_SECRET
         generateValue: true
-      - key: PG_POOL_SIZE
-        value: "5"
-      - key: SESSION_TTL_DAYS
-        value: "30"
-      - key: RESEND_API_KEY
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: CLIENT_ORIGIN
         sync: false
-      - key: EMAIL_FROM
+      - key: PUBLIC_API_URL
         sync: false
-      - key: APP_URL
+      - key: TELCOMW_API_KEY
         sync: false
-      - key: ALLOWED_ORIGINS
+      - key: TELCOMW_IPN_URL
         sync: false
-      - key: PAYCHANGU_PUBLIC_KEY
+
+      - key: PLATFORM_ADMIN_EMAIL
         sync: false
-      - key: PAYCHANGU_SECRET_KEY
-        sync: false
-      - key: PAYPAL_CLIENT_ID
-        sync: false
-      - key: PAYPAL_CLIENT_SECRET
+      - key: PLATFORM_ADMIN_PASSWORD_HASH
         sync: false
